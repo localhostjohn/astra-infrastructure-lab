@@ -4,6 +4,10 @@
 
 Build confidence with AD DS, DNS, OU design, Group Policy, delegated administration, security groups and service accounts. The lab is designed to demonstrate the reasoning behind configuration decisions and the ability to validate and troubleshoot them.
 
+## Local VirtualBox checkpoint
+
+See the [6 December controller and directory checks](windows-server/README.md). The LDAP SRV lookup, a separate machine joining the domain, and effective SMB/NTFS read and modify tests are pending.
+
 ## Work completed in earlier lab exercises
 
 - Deployed a Windows Server instance in a personal Azure environment for directory-administration practice.
@@ -58,7 +62,7 @@ A scheduled-task identity should have only the permissions and logon rights requ
 | Delegation test | Allowed and denied administrative actions | To be documented |
 | GPO result | Effective policy and exception behaviour | To be documented |
 | Scheduled-task log | Successful execution under the intended identity | To be documented |
-| DNS health check | Directory-related DNS resolution | To be captured in a new lab session |
+| DNS health check | Directory-related DNS resolution | Local forward lookup recorded. LDAP SRV lookup pending. |
 
 No screenshots or output are attached until they have been reviewed for internal identifiers and secrets.
 
@@ -75,7 +79,7 @@ Develop repeatable PowerShell checks, document GPO backup and restore, test dele
 
 ## Read-only automation example
 
-The [AD inventory script](../scripts/README.md) is a first step toward repeatable diagnostics. It uses read-only ActiveDirectory cmdlets and optional, explicit local report export. Its mock tests and live-lab results remain to be validated; do not represent the example as a completed health check.
+The [AD inventory script](../scripts/README.md) is a first step toward repeatable diagnostics. It uses read-only ActiveDirectory cmdlets and optional, explicit local report export. [Six mocked tests passed on 8 September](../evidence/2026-09-08-ad-inventory-unit-tests.md). Live script execution remains unverified.
 
 
 ## Windows Server and virtualisation companion runbooks (16 November 2026)

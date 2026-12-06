@@ -20,7 +20,7 @@ The `192.0.2.0/24` range is reserved for documentation and must not be copied in
 
 A Windows Server lab provides AD DS and DNS services for directory administration exercises. Normal user identities, privileged accounts and service accounts should have separate purposes and permissions. Administrative access is limited to authorised management paths; standard users should not receive domain-wide privileges.
 
-The cloud VM is part of a personal Azure lab. An eventual connection to Microsoft Entra ID is a separate, planned workstream requiring verified DNS, identity scope, synchronisation prerequisites, licensing and rollback considerations. No completed hybrid synchronisation is asserted here.
+The [6 December checkpoint](windows-server/README.md) places the domain controller on an isolated VirtualBox network. The earlier Azure VM was used for administration exercises. Its current state and any connection to the local directory are unverified. An eventual connection to Microsoft Entra ID is a separate, planned workstream requiring verified DNS, identity scope, synchronisation prerequisites, licensing and rollback considerations. No completed hybrid synchronisation is asserted here.
 
 ## Linux and container services
 
@@ -56,7 +56,7 @@ flowchart LR
     P --> C[Container workloads]
     C --> D[DNS and monitoring services]
     P --> RDE[RustDesk hbbs / hbbr]
-    RDE -. Remote endpoint control; Windows registration validated .-> W
+    RDE -. Registration recorded .-> EP[Windows workstation]
     P --> R[Backup storage]
     W -. Future hybrid identity design .-> E[Entra ID]
     M -. Future routed segmentation .-> V[Lab VLANs]
