@@ -1,6 +1,6 @@
 # Oracle VirtualBox — Windows Server Virtualisation
 
-**Status:** Lab exercise reported by owner; current VM configuration **not yet inventoried**.
+On 6 December 2026, the local VirtualBox Windows Server 2022 domain controller completed promotion. The domain query and forward DNS lookup returned the expected results, Connectivity and Advertising passed, and SYSVOL and NETLOGON appeared as separate shares. A lab OU and separate Reader and Writer test users and groups were created. The file-server VM was created and left powered off. Its network attachment and OS installation remain unconfirmed. The LDAP SRV lookup, a separate machine joining the domain, and effective SMB/NTFS read and modify tests are pending. [Dated checkpoint](README.md)
 
 ## Objective
 
@@ -12,9 +12,9 @@ Capture how a local Windows Server VM is provisioned, isolated, administered and
 flowchart TB
   H[Physical lab host] --> VB[Oracle VirtualBox]
   VB --> S[Windows Server VM]
-  VB --> W[Optional disposable Windows client VM]
+  VB --> F[File-server VM powered off at checkpoint]
   S --> AD[AD DS and DNS]
-  W -. Domain join / DNS validation, if configured .-> AD
+  W[Planned separate domain member] -. Domain join pending .-> AD
 ```
 
 ## Private inventory to verify

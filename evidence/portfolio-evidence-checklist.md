@@ -125,6 +125,7 @@ See the [Windows Server validation and recovery register](../docs/windows-server
 - [x] AD DS/DNS, Group Policy, security/delegation and recovery evidence framework written.
 - [ ] Capture a sanitised inventory of the actual VirtualBox host/VM/network settings.
 - [ ] Capture a sanitised inventory of the Azure VM, access route and VNet/DNS/NSG configuration.
-- [ ] Execute and record live AD DS and DNS checks in the appropriate authorised lab.
+- [x] Record the [6 December VirtualBox controller checks](../docs/windows-server/README.md) for domain discovery, forward DNS, Connectivity, Advertising, SYSVOL and NETLOGON.
+- [ ] Verify LDAP SRV lookup, a separate machine joining the domain and effective SMB/NTFS access for each test identity.
 - [ ] Demonstrate effective GPO scope, permitted/denied delegation and service-account task execution.
 - [ ] Complete a controlled disposable recovery test and publish measured results.
