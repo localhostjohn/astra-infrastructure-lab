@@ -2,7 +2,7 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** Historical hands-on exercises recorded; current deployments and end-to-end validation require a fresh check.
+**Evidence state:** Local domain controller checks recorded on 6 December 2026. Client and SMB access tests are pending.
 
 ## Purpose
 
@@ -12,10 +12,25 @@ Document the Windows Server, Active Directory Domain Services (AD DS), DNS and v
 
 - A Windows Server VM was deployed in a personal Azure environment for AD DS administration exercises.
 - OU organisation, role-based groups, delegated permissions, GPO exercises and a scheduled task running under a dedicated identity have been recorded.
-- The lab owner reports a separate Windows Server/AD DS exercise using VirtualBox; configuration details and current operational state are not yet independently captured.
+- The local VirtualBox checkpoint below records the domain controller checks and directory configuration observed during the walkthrough.
 - The repository contains a read-only AD inventory PowerShell script and six **mocked** passing Pester tests; live domain-controller execution has **not** been demonstrated by those tests.
 
 Do not infer that the VirtualBox and Azure directories are one domain, replicated, hybrid-synchronised, connected by VPN or currently running.
+
+## Local VirtualBox checkpoint — 6 December 2026
+
+The first Windows Server 2022 domain controller completed promotion to a new forest. The VM uses a static IPv4 address on an isolated VirtualBox Internal Network with no default gateway. Domain Administrator sign-in reached the desktop.
+
+| Check | Observed result |
+| --- | --- |
+| `Get-ADDomain` | `DNSRoot` matched the intended lab domain. |
+| Forward DNS lookup with `nslookup` | The lookup returned the domain controller’s hostname. |
+| `dcdiag /test:Advertising` | Both Connectivity and Advertising passed. |
+| `net share` | Both `NETLOGON` and `SYSVOL` appeared as separate shares. |
+
+A lab OU was created with accidental-deletion protection. Two global security groups were created for read and modify access. Each ordinary test user was added to its corresponding group.
+
+The second VM was created and left powered off. The next step is to confirm that Adapter 1 is attached to the same Internal Network before installing Windows Server. The explicit LDAP SRV lookup, a separate client domain join and effective SMB read-versus-modify access tests are pending.
 
 ## Documentation index
 
@@ -23,7 +38,7 @@ Do not infer that the VirtualBox and Azure directories are one domain, replicate
 | --- | --- | --- |
 | [VirtualBox deployment](virtualbox-deployment.md) | Local hypervisor, VM lifecycle, networking and host boundaries | Written; configuration inventory pending |
 | [Azure VM deployment](azure-vm-deployment.md) | Azure IaaS hosting, access, network controls and cost | Written; live configuration pending |
-| [AD DS and DNS](adds-and-dns.md) | Directory architecture, DNS prerequisites, admin tasks and checks | Historical exercises recorded; live verification pending |
+| [AD DS and DNS](adds-and-dns.md) | Directory architecture, DNS prerequisites, admin tasks and checks | Local domain and forward DNS checks recorded in the checkpoint above; LDAP SRV lookup pending |
 | [Group Policy](group-policy.md) | GPO design, scope, troubleshooting and rollback | Historical exercises recorded; effective-policy evidence pending |
 | [Security and delegation](security-and-delegation.md) | Least privilege, role separation and service-account validation | Historical exercises recorded; test matrix pending |
 | [Validation and recovery](validation-and-recovery.md) | Read-only checks, evidence register, restore exercises and sign-off | Test plan written; execution pending |
