@@ -1,4 +1,26 @@
-# Astra Infrastructure Lab Roadmap
+# ASTRA | Professional Engineering Roadmap
+
+**Direction agreed December 2026:** Azure as the primary platform, networking as the technical specialism, security as a differentiator and architecture as the long-term ambition.
+
+## Career-aligned milestones (proposed)
+
+| Period | Focus | Acceptance evidence |
+| --- | --- | --- |
+| Dec 2026–early 2027 | Restore and validate Windows Server / AD DS; prepare AZ-104 (proposed exam 22 January 2027, not booked) | Current VM inventory, DNS and client join, least-privilege SMB tests, recovery record |
+| 2027 | Azure administration and AZ-700 networking | Bicep deployment/teardown, governance, compute/storage, monitoring; isolated routing and private connectivity tests |
+| 2028–2029 | Architecture and automation, AZ-305 when practical experience supports it | Design alternatives, cost/resilience analysis, repeatability and recovery evidence |
+| 2029–2031 | Mature secure hybrid infrastructure portfolio | Tested designs, operational runbooks, technical assurance and periodic review |
+
+Dates are flexible learning targets, not guaranteed exam passes, job promotions or completed deployments. Avoid paid persistent Azure services unless cost and teardown are understood. Maintain one portfolio and retain historical evidence without confusing it with the current environment.
+
+## Immediate engineering gate
+
+Before expanding: assess existing VirtualBox backups, reconcile the 6 December checkpoint with the actual recoverable environment, then complete client and SMB access tests. Update evidence only after observation. Keep Azure and VirtualBox directories separate unless connectivity and identity integration are explicitly validated.
+
+## Existing technical workstream backlog
+
+The detailed operational roadmap below is retained from the earlier portfolio. Its NOW/NEXT labels reflect the earlier sequencing; the immediate engineering gate above supersedes those labels for prioritisation. Historical validation claims remain scoped to their recorded tests.
+
 
 Astra is a hybrid infrastructure engineering lab used to design, automate, secure, monitor, troubleshoot and document Windows, Linux, networking and Azure infrastructure.
 
