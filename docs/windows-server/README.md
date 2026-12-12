@@ -75,3 +75,8 @@ The diagram shows two **separate learning environments**. It is not an inventory
 ## Public repository safety
 
 Never commit secrets, private keys, real credentials, raw directory exports, public IPs or detailed live network identifiers. Use fictional identities and documentation-only addresses (e.g. `192.0.2.0/24`) in examples. Review screenshots for sensitive tabs, account names and metadata before publication.
+
+
+## Generation 4 checkpoint — 12 December 2026
+
+The December 6 checkpoint above is historical (Generation 3). A clean Generation 4 build is now underway; Windows Server networking and time were validated before patching, but AD DS promotion has not occurred. See [foundation and changes](gen4-foundation.md), [recovery assessment](gen4-recovery-assessment.md), [proposed directory design](gen4-directory-design.md) and [ASTRA-INC-001](incidents/ASTRA-INC-001.md).
