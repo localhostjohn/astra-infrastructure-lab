@@ -176,3 +176,8 @@ The objective is not to maximise the number of services in Astra. The objective 
 **Documentation published:** [Windows Server & Virtualisation](windows-server/README.md) now provides separate VirtualBox and Azure IaaS runbooks, AD DS/DNS and GPO/security notes, and a validation/recovery register. This completes the documentation **structure**, not the live testing.
 
 **Next acceptance gates:** inventory the real VirtualBox and Azure VM configuration privately; verify AD DS/DNS health, effective GPO application, permitted/denied delegated actions and scheduled-task identity; then run one safe disposable recovery test. Publish dated, sanitised evidence in the [validation register](windows-server/validation-and-recovery.md). Do not claim the Azure and VirtualBox labs are joined, replicated, continuously online or production-ready without evidence.
+
+
+## Windows infrastructure workstream — December 2026 update
+
+The local Generation 4 directory build is the current Windows professional-development priority; this does not invalidate the separate Pi or Azure workstreams. See the [Generation 4 foundation checkpoint](windows-server/gen4-foundation.md) and [phased directory roadmap](windows-server/gen4-directory-design.md). Complete AD foundations before enterprise storage or clustering; dates are flexible.
