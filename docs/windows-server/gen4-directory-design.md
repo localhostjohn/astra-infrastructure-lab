@@ -1,6 +1,6 @@
 # Generation 4 — proposed enterprise directory design
 
-**Status:** Design only, 2026-12-12. All identifiers are fictional public examples.
+**Status:** Design only, updated 2026-12-16. All identifiers are fictional public examples.
 
 New single-domain forest: ad.astra.example.test; NetBIOS LAB; alternative UPN suffix to be selected privately and verified before cloud integration. Windows Server 2022 supports Windows Server 2016 domain and forest functional levels. First DC hosts DNS, global catalog and initial five FSMO roles. After promotion, point domain members and the DC at internal AD DNS; configure approved external forwarders instead of public resolvers on domain-member adapters.
 
@@ -33,6 +33,10 @@ ad.astra.example.test
 ```
 
 Built-in containers remain separate. Protect custom OUs against accidental deletion. Create groups and OUs only as requirements emerge; an OU is not a security boundary.
+
+## Deployment approach — Hyper-V
+
+The fresh Hyper-V server is patched and integrity-validated; local offline export completed. Independent backup and restore testing remain outstanding. First DC deployment will be manual through Server Manager, followed by command-line health validation and later automation. Recheck network/time, local administrator recovery and unique DSRM secret in a private vault. Configure internal DNS before/with promotion as appropriate; use forwarders for external resolution. CR-005 and CR-006 remain planned. See [foundation](gen4-hyperv-architecture.md) and [recovery baseline](gen4-recovery-baseline.md).
 
 ## Access and policy design
 
