@@ -1,0 +1,27 @@
+# Generation 4 — Hyper-V foundation
+**Checkpoint:** 16 December 2026. Personal lab; identifiers and addresses below are fictional reference values, not live inventory.
+
+## Decision and implementation
+The earlier VirtualBox build experienced prolonged Windows servicing and shutdowns. Host hypervisor and virtualisation-based security were active; VirtualBox used a compatibility execution path. This is a plausible contributing factor, not an established root cause. Retain the earlier VM in saved state (resume untested); build a fresh Hyper-V guest rather than convert its disk. Preserve VBS, WSL and Docker compatibility.
+
+| Change | Implementation and acceptance |
+|---|---|
+| ASTRA-CR-007 | Hyper-V enabled on Windows 11 Pro; host restarted; management tools available; VBS remained enabled. |
+| ASTRA-CR-008 | Dedicated SSD folders for VM configuration, VHDX, checkpoints, ISO and exports; host defaults verified. |
+| ASTRA-CR-009 | Internal virtual switch, static host gateway and WinNAT; separate subnet from historical VirtualBox network; NAT persisted after host restart. |
+| ASTRA-CR-010 | Generation 2 VM, Secure Boot, 2 vCPU, 4 GiB static RAM, 64 GiB dynamic VHDX; Windows Server 2022 Standard Evaluation Desktop Experience installed. Automatic checkpoints disabled; production-only policy. |
+
+Docker container outbound ICMP and DNS were validated during coexistence testing; repeat after later host restart remains outstanding. No controlled hypervisor benchmark was performed.
+
+## Illustrative network
+```mermaid
+flowchart TD
+ H[Lab host / WinNAT] --> S[Internal Hyper-V switch]
+ S --> D[LAB-DC01 / 192.0.2.10]
+ S -. planned .-> C[LAB-PC01 / 192.0.2.100]
+ H --> I[External network]
+```
+Example subnet 192.0.2.0/24; gateway 192.0.2.1. No DHCP on this lab switch; static guest addressing. These documentation-only addresses must not be copied into a live deployment. Temporary external DNS was used before AD deployment. Gateway ICMP, external ICMP, DNS and HTTPS TCP 443 passed. NAT does not constitute a complete security boundary; no inbound publication is required.
+
+## Acceptance
+Hostname, static networking and UK time zone verified. Windows servicing and integrity results are recorded in [patch management](gen4-patch-management.md). AD DS/DNS not installed. Before promotion recheck guest identity, networking, time, administrator credential recovery and backup. See [directory design](gen4-directory-design.md).
