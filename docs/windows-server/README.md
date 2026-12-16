@@ -2,11 +2,11 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** Local domain controller checks recorded on 6 December 2026. Client and SMB access tests are pending.
+**Evidence state:** 16 December 2026 — fresh Hyper-V server patched, integrity validated and exported offline; AD DS/DNS not deployed. Earlier domain-controller checks are historical.
 
 ## Purpose
 
-Document the Windows Server, Active Directory Domain Services (AD DS), DNS and virtualisation work carried out in **Oracle VirtualBox** and **Microsoft Azure IaaS**. The goal is reproducibility and evidence of design, operation, troubleshooting and safe recovery—not just installation.
+Document the Windows Server, Active Directory Domain Services (AD DS), DNS and virtualisation work carried out in **Microsoft Hyper-V**, historical **Oracle VirtualBox** and separate **Microsoft Azure IaaS**. The goal is reproducibility and evidence of design, operation, troubleshooting and safe recovery—not just installation.
 
 ## What is supported by existing records
 
@@ -80,3 +80,15 @@ Never commit secrets, private keys, real credentials, raw directory exports, pub
 ## Generation 4 checkpoint — 12 December 2026
 
 The December 6 checkpoint above is historical (Generation 3). A clean Generation 4 build is now underway; Windows Server networking and time were validated before patching, but AD DS promotion has not occurred. See [foundation and changes](gen4-foundation.md), [recovery assessment](gen4-recovery-assessment.md), [proposed directory design](gen4-directory-design.md) and [ASTRA-INC-001](incidents/ASTRA-INC-001.md).
+
+## Current Generation 4 checkpoint — 16 December 2026
+
+- [Hyper-V architecture and changes CR-007–010](gen4-hyperv-architecture.md)
+- [Patching and integrity CR-011](gen4-patch-management.md)
+- [Offline recovery baseline CR-012](gen4-recovery-baseline.md)
+- [Historical VirtualBox servicing incident](incidents/ASTRA-INC-002.md)
+- [Execution environment incident](incidents/ASTRA-INC-003.md)
+- [Hyper-V console incident](incidents/ASTRA-INC-004.md)
+- [Proposed directory deployment](gen4-directory-design.md)
+
+AD deployment is the next workstream; no forest or hybrid identity is claimed on the current guest.
