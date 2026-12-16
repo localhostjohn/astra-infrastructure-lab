@@ -185,3 +185,7 @@ The local Generation 4 directory build is the current Windows professional-devel
 ## Generation 4 acceptance — 16 December 2026
 
 CR-007 through CR-011 completed on the fresh Hyper-V build. CR-012 local offline export completed; independent copy and restore test pending. See [architecture](windows-server/gen4-hyperv-architecture.md), [patch validation](windows-server/gen4-patch-management.md) and [recovery baseline](windows-server/gen4-recovery-baseline.md). Next: verify startup, networking and credential recovery; manually install AD DS/DNS (CR-005), promote forest (CR-006), validate DNS and directory health, then implement OUs/groups/GPOs and client join. Hybrid identity, storage and clustering remain gated on directory foundations. Earlier Azure and Pi plans remain separate.
+
+### Revised directory design and scope control
+
+The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a custom Users OU directly beneath the domain root, alongside Devices, Servers, Groups, Administration and other planned OUs. Preserve the built-in Users container and Domain Controllers OU. CR-013–015 follow forest validation. CR-016–019 (Tailscale subnet routing, grants, split DNS and security validation) remain deferred; dedicated always-on hardware and a secondary DC are parked. Prioritise the current Hyper-V DC01 build without hardware expansion.
