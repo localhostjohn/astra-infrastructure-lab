@@ -181,3 +181,7 @@ The objective is not to maximise the number of services in Astra. The objective 
 ## Windows infrastructure workstream — December 2026 update
 
 The local Generation 4 directory build is the current Windows professional-development priority; this does not invalidate the separate Pi or Azure workstreams. See the [Generation 4 foundation checkpoint](windows-server/gen4-foundation.md) and [phased directory roadmap](windows-server/gen4-directory-design.md). Complete AD foundations before enterprise storage or clustering; dates are flexible.
+
+## Generation 4 acceptance — 16 December 2026
+
+CR-007 through CR-011 completed on the fresh Hyper-V build. CR-012 local offline export completed; independent copy and restore test pending. See [architecture](windows-server/gen4-hyperv-architecture.md), [patch validation](windows-server/gen4-patch-management.md) and [recovery baseline](windows-server/gen4-recovery-baseline.md). Next: verify startup, networking and credential recovery; manually install AD DS/DNS (CR-005), promote forest (CR-006), validate DNS and directory health, then implement OUs/groups/GPOs and client join. Hybrid identity, storage and clustering remain gated on directory foundations. Earlier Azure and Pi plans remain separate.
