@@ -1,6 +1,8 @@
 # ASTRA-INF-002 — Generation 4 enterprise directory foundation
 
-**Checkpoint:** 2026-12-12 | **Status:** In progress | Personal lab only.
+**Historical checkpoint:** 2026-12-12 | **Status:** Superseded as active platform on 2026-12-16 | Personal lab only.
+
+Current Gen 4 is a clean Hyper-V build, not a conversion. See [Hyper-V foundation](gen4-hyperv-architecture.md), [patching](gen4-patch-management.md) and [recovery baseline](gen4-recovery-baseline.md). The record below is preserved as the historical VirtualBox checkpoint; its incomplete patching gate is not the current Hyper-V status.
 
 This clean build recreates the earlier departmental directory design after loss of administrative credentials. It does not restore the previous forest or its security identifiers. The earlier Azure environment is separate; no hybrid sync or replication is claimed.
 
