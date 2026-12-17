@@ -9,7 +9,7 @@
 | ASTRA-CR-005 | Install AD DS and management tools | Succeeded; DNS deferred to promotion |
 | ASTRA-CR-006 | Forest promotion, DNS, NTP and site topology | Implemented; core checks passed with recorded exceptions |
 | ASTRA-CR-012 follow-up | Post-promotion system-state protection | Backup and catalogue verified; restore untested |
-| ASTRA-CR-013 | Custom OU hierarchy | Not yet implemented |
+| ASTRA-CR-013 | Custom OU hierarchy | Implemented and accepted; [evidence](gen4-ou-implementation.md) |
 
 Preconditions: patched Windows Server 2022 Standard Evaluation guest, network and time checks passed, no pending update reboot, local pre-AD offline export available. Secure administrator/DSRM credential storage must be confirmed privately; no passwords published.
 
@@ -67,4 +67,4 @@ nltest /dsgetsite
 
 ## Acceptance and open work
 
-Core service checks accepted at checkpoint, not production readiness. Preserve logs and retest after DFSREvent 24-hour window. Review LDAP signing, channel binding and attribute/owner authorization warnings, guest VBS/Credential Guard, write-cache and WinRM SPN startup warnings. Monitor database/DFSR events. [Post-promotion backup](gen4-system-state-backup.md) verified in catalogue; restore and offline copy outstanding. Next: CR-013 custom OUs, then scoped RBAC, GPO pilot and separate client join. No hybrid sync, VPN route or second DC claimed.
+Core service checks accepted at checkpoint, not production readiness. Preserve logs and retest after DFSREvent 24-hour window. Review LDAP signing, channel binding and attribute/owner authorization warnings, guest VBS/Credential Guard, write-cache and WinRM SPN startup warnings. Monitor database/DFSR events. [Post-promotion backup](gen4-system-state-backup.md) verified in catalogue; restore and offline copy outstanding. CR-013 custom OUs subsequently implemented and validated; next CR-014 scoped RBAC, then GPO pilot and separate client join. No hybrid sync, VPN route or second DC claimed.
