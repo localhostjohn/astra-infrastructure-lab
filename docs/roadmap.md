@@ -188,7 +188,7 @@ CR-007 through CR-011 completed on the fresh Hyper-V build. CR-012 local offline
 
 ### Revised directory design and scope control
 
-The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a custom Users OU directly beneath the domain root, alongside Devices, Servers, Groups, Administration and other planned OUs. Preserve the built-in Users container and Domain Controllers OU. CR-013–015 follow forest validation. CR-016–019 (Tailscale subnet routing, grants, split DNS and security validation) remain deferred; dedicated always-on hardware and a secondary DC are parked. Prioritise the current Hyper-V DC01 build without hardware expansion.
+The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a custom Accounts OU directly beneath the domain root, alongside Devices, Servers, Groups, Administration and other planned OUs. Preserve the built-in Users container and Domain Controllers OU. CR-013–015 follow forest validation. CR-016–019 (Tailscale subnet routing, grants, split DNS and security validation) remain deferred; dedicated always-on hardware and a secondary DC are parked. Prioritise the current Hyper-V DC01 build without hardware expansion.
 
 
 ## Generation 4 implementation — 17 December 2026
@@ -199,7 +199,9 @@ The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a c
 | DNS / NTP / AD sites | Implemented and validated at checkpoint |
 | INC-005 / INC-006 | Recovery verified; root-cause and recurrence follow-up outstanding |
 | Post-promotion system-state backup | Successful; one catalogue version verified, 17.71 GiB free-space decrease |
-| CR-013 enterprise OUs | Next implementation |
-| CR-014 / CR-015 | Planned; RBAC, delegation, GPO and client testing |
+| CR-013 enterprise OUs | Implemented and accepted; 45 total OUs protected; repeat run 0 created / 36 skipped |
+| CR-014 / CR-015 | Next: RBAC and delegation; then GPO and client testing |
 
 See [directory implementation](windows-server/gen4-directory-implementation.md) and [system-state backup](windows-server/gen4-system-state-backup.md). Recheck DFSREvent after its event window, validate automatic NTP recovery, review LDAP/storage/VBS warnings, verify credentials privately, configure backup schedule and independent copy, and test restoration in isolation. No second DC, hybrid sync or VPN expansion yet. Keep AZ-104 and Azure learning as a separate January priority.
+
+See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation.md) and [public OU provisioning example](../scripts/New-AstraOUStructure.ps1). Refresh the post-promotion recovery baseline after directory changes; restore testing remains outstanding.
