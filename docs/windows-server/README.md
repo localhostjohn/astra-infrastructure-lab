@@ -2,7 +2,7 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** 16 December 2026 — fresh Hyper-V server patched, integrity validated and exported offline; AD DS/DNS not deployed. Earlier domain-controller checks are historical.
+**Evidence state:** 17 December 2026 — current Hyper-V forest, DNS, NTP and site topology implemented; system-state backup catalogue verified. Restore testing and security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
 
 ## Purpose
 
@@ -81,7 +81,7 @@ Never commit secrets, private keys, real credentials, raw directory exports, pub
 
 The December 6 checkpoint above is historical (Generation 3). A clean Generation 4 build is now underway; Windows Server networking and time were validated before patching, but AD DS promotion has not occurred. See [foundation and changes](gen4-foundation.md), [recovery assessment](gen4-recovery-assessment.md), [proposed directory design](gen4-directory-design.md) and [ASTRA-INC-001](incidents/ASTRA-INC-001.md).
 
-## Current Generation 4 checkpoint — 16 December 2026
+## Generation 4 checkpoint — 16 December 2026 (historical)
 
 - [Hyper-V architecture and changes CR-007–010](gen4-hyperv-architecture.md)
 - [Patching and integrity CR-011](gen4-patch-management.md)
@@ -91,4 +91,14 @@ The December 6 checkpoint above is historical (Generation 3). A clean Generation
 - [Hyper-V console incident](incidents/ASTRA-INC-004.md)
 - [Proposed directory deployment](gen4-directory-design.md)
 
-AD deployment is the next workstream; no forest or hybrid identity is claimed on the current guest.
+At this checkpoint AD deployment was still planned.
+
+## Current Generation 4 checkpoint — 17 December 2026
+
+- [AD DS, DNS, time and sites implementation — CR-005/006](gen4-directory-implementation.md)
+- [Post-promotion directory health incident — INC-005](incidents/ASTRA-INC-005.md)
+- [NTP startup incident — INC-006](incidents/ASTRA-INC-006.md)
+- [System-state backup and catalogue verification](gen4-system-state-backup.md)
+- [Next: enterprise OU design — CR-013](gen4-directory-design.md)
+
+Core checks passed with recorded exceptions. The historical DFSREvent failure needs retest; backup restoration and independent copies remain unverified. No current client join, delegated access, GPO or hybrid identity acceptance is claimed.
