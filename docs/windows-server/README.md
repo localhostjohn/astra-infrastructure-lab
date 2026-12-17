@@ -99,6 +99,7 @@ At this checkpoint AD deployment was still planned.
 - [Post-promotion directory health incident — INC-005](incidents/ASTRA-INC-005.md)
 - [NTP startup incident — INC-006](incidents/ASTRA-INC-006.md)
 - [System-state backup and catalogue verification](gen4-system-state-backup.md)
-- [Next: enterprise OU design — CR-013](gen4-directory-design.md)
+- [Enterprise OU design](gen4-directory-design.md)
+- [CR-013 OU implementation and acceptance](gen4-ou-implementation.md) — 44 custom OUs, 45 protected total; repeat run created none. Next: CR-014 RBAC and delegation.
 
 Core checks passed with recorded exceptions. The historical DFSREvent failure needs retest; backup restoration and independent copies remain unverified. No current client join, delegated access, GPO or hybrid identity acceptance is claimed.
