@@ -28,9 +28,9 @@ The aim is to develop practical infrastructure skills by building services, unde
 
 These are summaries of previous lab exercises, not a claim that the entire environment is currently online or that all components have passed production acceptance testing. Screenshots and test results will be added only after they have been reviewed and sanitised.
 
-## Current Windows infrastructure milestone — 16 December 2026
+## Current Windows infrastructure milestone — 17 December 2026
 
-Generation 4 now uses a fresh Hyper-V Windows Server foundation, replacing the earlier VirtualBox build as the active workstream. OS patching and integrity checks passed; a local offline pre-AD export was completed. Active Directory and DNS roles are not yet deployed. Independent backup and restore testing remain outstanding. See [current Hyper-V architecture](docs/windows-server/gen4-hyperv-architecture.md), [patch evidence](docs/windows-server/gen4-patch-management.md) and [recovery baseline](docs/windows-server/gen4-recovery-baseline.md).
+Generation 4 uses a fresh Hyper-V Windows Server foundation, replacing the earlier VirtualBox build as the active workstream. AD DS forest promotion, FSMO ownership, forward/reverse DNS, external PDC time synchronization and AD site topology have been implemented and validated. Startup DFSR and NTDS index warnings recovered; external NTP was restored by rediscovery after a startup DNS failure. A first post-promotion system-state backup on separate physical storage succeeded and was catalogue-verified. Restore testing, independent offline copies, NTP resilience and security hardening remain outstanding. Next: enterprise OU structure (CR-013), RBAC and GPO/client validation. See [implementation and acceptance](docs/windows-server/gen4-directory-implementation.md), [system-state backup](docs/windows-server/gen4-system-state-backup.md), [Hyper-V foundation](docs/windows-server/gen4-hyperv-architecture.md) and [pre-AD recovery baseline](docs/windows-server/gen4-recovery-baseline.md).
 
 ## Historical portfolio milestone — September 2026
 
