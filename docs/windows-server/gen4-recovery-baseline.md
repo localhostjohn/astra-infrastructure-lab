@@ -23,3 +23,7 @@ The apparent free-space decrease differs from the logical file size; no allocati
 - After AD deployment implement supported system-state backup and directory recovery testing; this pre-AD export is not a domain-controller backup.
 
 Same-SSD export is a local rollback asset, not protection against disk failure. Restore success is not claimed. No VM archives, live paths or identifiers are published.
+
+## Follow-up — 17 December 2026
+
+A separate [post-promotion system-state backup](gen4-system-state-backup.md) has succeeded and been catalogue-verified on a second physical storage device. The original pre-AD export remains historical; its independent copy and isolated import test are still outstanding. System-state restoration is also untested.
