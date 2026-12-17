@@ -25,3 +25,7 @@ Example subnet 192.0.2.0/24; gateway 192.0.2.1. No DHCP on this lab switch; stat
 
 ## Acceptance
 Hostname, static networking and UK time zone verified. Windows servicing and integrity results are recorded in [patch management](gen4-patch-management.md). AD DS/DNS not installed. Before promotion recheck guest identity, networking, time, administrator credential recovery and backup. See [directory design](gen4-directory-design.md).
+
+## Implementation follow-up — 17 December 2026
+
+The acceptance section above describes the 16 December checkpoint. AD DS and DNS have since been deployed; see [directory implementation](gen4-directory-implementation.md). Host storage mapping established that the live VHDX resides on USB-attached storage, with a second 64 GiB dynamic backup VHDX on the internal NVMe device, attached at SCSI location 2. Hyper-V time synchronization was disabled for the DC after configuring external NTP. See [system-state backup](gen4-system-state-backup.md) and [time incident](incidents/ASTRA-INC-006.md). Both disks share the same host failure domain; independent offline protection and restoration testing remain outstanding.
