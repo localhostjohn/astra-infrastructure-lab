@@ -87,3 +87,8 @@ After validating this baseline, add bounded DNS/SRV checks, an explicit `dcdiag`
 - [Get-ADDomainController](https://learn.microsoft.com/powershell/module/activedirectory/get-addomaincontroller)
 - [Get-ADReplicationFailure](https://learn.microsoft.com/powershell/module/activedirectory/get-adreplicationfailure)
 - [Pester documentation](https://pester.dev/docs/quick-start)
+
+
+## Enterprise OU provisioning (state-changing lab example)
+
+[New-AstraOUStructure.ps1](New-AstraOUStructure.ps1) is separate from the read-only inventory above. It is a public-safe parameterized adaptation of the CR-013 workflow, which created 36 child OUs and skipped all 36 on the second live run. The public adaptation itself has not been independently executed. It requires the eight pre-existing custom roots, local Windows Server 2022 Hyper-V DC, explicit expected host/domain and `-Apply`. Review before use, only in your own isolated authorized lab. It creates protected missing OUs, does not alter existing OUs, and stops on errors without rolling back earlier creates. See [CR-013 evidence](../docs/windows-server/gen4-ou-implementation.md).
