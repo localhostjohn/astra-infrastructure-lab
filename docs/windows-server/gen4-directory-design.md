@@ -1,6 +1,6 @@
-# Generation 4 — proposed enterprise directory design
+# Generation 4 — enterprise directory design
 
-**Status:** OU and access design only; updated 2026-12-17. Core forest deployment is now recorded in [implementation and acceptance](gen4-directory-implementation.md). All identifiers are fictional public examples.
+**Status:** OU hierarchy implemented and validated 2026-12-17; access and policy design remains planned. Core forest deployment is now recorded in [implementation and acceptance](gen4-directory-implementation.md). All identifiers are fictional public examples.
 
 New single-domain forest: ad.astra.example.test; NetBIOS LAB; alternative UPN suffix to be selected privately and verified before cloud integration. Windows Server 2022 supports Windows Server 2016 domain and forest functional levels. First DC hosts DNS, global catalog and initial five FSMO roles. After promotion, point domain members and the DC at internal AD DNS; configure approved external forwarders instead of public resolvers on domain-member adapters.
 
@@ -11,7 +11,7 @@ ad.astra.example.test
 ├── Users (default container, CN=Users)
 ├── Managed Service Accounts (default container)
 ├── Domain Controllers (default OU)
-├── Users (custom OU, OU=Users)
+├── Accounts (custom OU, OU=Accounts)
 │   ├── Executive
 │   ├── Finance
 │   ├── Human Resources
@@ -57,11 +57,11 @@ ad.astra.example.test
     └── Test Groups
 ```
 
-This is a target tree, not a deployed inventory or exhaustive list of default objects. Custom OUs are directly beneath the domain root; no redundant ASTRA wrapper OU is required. The custom Users OU replaces the proposed Staff OU. Keep the default CN=Users container intact: OU=Users and CN=Users have different distinguished names despite sharing a display name. For example:
+This public reference tree reflects the validated custom hierarchy, not a raw directory export or exhaustive list of default objects. Custom OUs are directly beneath the domain root; no redundant ASTRA wrapper OU is required. ADUC rejected the proposed Users OU name at the root; Accounts was adopted instead and the built-in CN=Users preserved. For example:
 
 ```text
 CN=Users,DC=ad,DC=astra,DC=example,DC=test
-OU=Users,DC=ad,DC=astra,DC=example,DC=test
+OU=Accounts,DC=ad,DC=astra,DC=example,DC=test
 ```
 
 Use explicit OU distinguished names in provisioning, delegation and policy tooling. Do not move built-in privileged groups or domain controllers into custom departmental OUs. Default containers cannot have GPOs linked directly. A user being placed into an OU does not itself grant permissions. Protect custom OUs against accidental deletion; add the core OUs first and expand as requirements arise. Keep gMSA placement and permissions explicit; no managed service account is deployed.
@@ -70,8 +70,8 @@ Use explicit OU distinguished names in provisioning, delegation and policy tooli
 
 | Reference | Scope | Status |
 |---|---|---|
-| ASTRA-CR-013 | Core enterprise OU structure | Next — core forest checks and backup catalogue verified; recovery credentials to be confirmed privately |
-| ASTRA-CR-014 | RBAC and delegated administration | Planned |
+| ASTRA-CR-013 | Core enterprise OU structure | Implemented and accepted; 44 custom OUs, 45 protected total; see [CR-013 evidence](gen4-ou-implementation.md) |
+| ASTRA-CR-014 | RBAC and delegated administration | Next |
 | ASTRA-CR-015 | Group Policy and client validation | Planned |
 | ASTRA-CR-016 | Tailscale Hyper-V subnet routing | Deferred |
 | ASTRA-CR-017 | Tailscale least-privilege access policies | Deferred |
@@ -90,7 +90,7 @@ The fresh Hyper-V server is patched and integrity-validated; local offline expor
 
 AGDLP: test account → global role group → domain local resource group → share/NTFS permission. Example GG-Finance-Staff → DL-FS01-Finance-RW → Modify on a fictional Finance folder. Test both permitted and denied access with nonprivileged accounts. Delegate limited OU tasks using dedicated role groups; reserve Domain Admins for required privileged work.
 
-Recreate staff user baseline (linked to the custom Users OU; desktop background restriction) and workstation baseline (logon notice) as historical design intent; validate actual scope and effective policy. Proposed additional policies: domain password/lockout settings, member server baseline, drive mapping, audit, Windows LAPS and firewall. Domain account policy applies at domain scope; do not apply member-server policies blindly to DCs. Document inheritance, filtering, rollback and gpresult evidence.
+Recreate staff user baseline (linked to the custom Accounts OU; desktop background restriction) and workstation baseline (logon notice) as historical design intent; validate actual scope and effective policy. Proposed additional policies: domain password/lockout settings, member server baseline, drive mapping, audit, Windows LAPS and firewall. Domain account policy applies at domain scope; do not apply member-server policies blindly to DCs. Document inheritance, filtering, rollback and gpresult evidence.
 
 ## Roadmap (flexible)
 
