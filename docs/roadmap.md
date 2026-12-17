@@ -182,10 +182,24 @@ The objective is not to maximise the number of services in Astra. The objective 
 
 The local Generation 4 directory build is the current Windows professional-development priority; this does not invalidate the separate Pi or Azure workstreams. See the [Generation 4 foundation checkpoint](windows-server/gen4-foundation.md) and [phased directory roadmap](windows-server/gen4-directory-design.md). Complete AD foundations before enterprise storage or clustering; dates are flexible.
 
-## Generation 4 acceptance — 16 December 2026
+## Generation 4 acceptance — 16 December 2026 (historical)
 
 CR-007 through CR-011 completed on the fresh Hyper-V build. CR-012 local offline export completed; independent copy and restore test pending. See [architecture](windows-server/gen4-hyperv-architecture.md), [patch validation](windows-server/gen4-patch-management.md) and [recovery baseline](windows-server/gen4-recovery-baseline.md). Next: verify startup, networking and credential recovery; manually install AD DS/DNS (CR-005), promote forest (CR-006), validate DNS and directory health, then implement OUs/groups/GPOs and client join. Hybrid identity, storage and clustering remain gated on directory foundations. Earlier Azure and Pi plans remain separate.
 
 ### Revised directory design and scope control
 
 The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a custom Users OU directly beneath the domain root, alongside Devices, Servers, Groups, Administration and other planned OUs. Preserve the built-in Users container and Domain Controllers OU. CR-013–015 follow forest validation. CR-016–019 (Tailscale subnet routing, grants, split DNS and security validation) remain deferred; dedicated always-on hardware and a secondary DC are parked. Prioritise the current Hyper-V DC01 build without hardware expansion.
+
+
+## Generation 4 implementation — 17 December 2026
+
+| Workstream | Status |
+|---|---|
+| CR-005 AD DS role / CR-006 forest | Implemented; core checks passed with exceptions recorded |
+| DNS / NTP / AD sites | Implemented and validated at checkpoint |
+| INC-005 / INC-006 | Recovery verified; root-cause and recurrence follow-up outstanding |
+| Post-promotion system-state backup | Successful; one catalogue version verified, 17.71 GiB free-space decrease |
+| CR-013 enterprise OUs | Next implementation |
+| CR-014 / CR-015 | Planned; RBAC, delegation, GPO and client testing |
+
+See [directory implementation](windows-server/gen4-directory-implementation.md) and [system-state backup](windows-server/gen4-system-state-backup.md). Recheck DFSREvent after its event window, validate automatic NTP recovery, review LDAP/storage/VBS warnings, verify credentials privately, configure backup schedule and independent copy, and test restoration in isolation. No second DC, hybrid sync or VPN expansion yet. Keep AZ-104 and Azure learning as a separate January priority.
