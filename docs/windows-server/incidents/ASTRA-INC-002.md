@@ -1,0 +1,3 @@
+# ASTRA-INC-002 — Prolonged VirtualBox servicing
+**15–16 December 2026 | Historical platform; root cause unconfirmed.**
+December cumulative update returned success and required reboot; prolonged update screen and subsequent servicing/restart delays observed. Host virtualisation-based security and hypervisor were active; VirtualBox compatibility mode observed. Guest eventually returned to desktop with build 20348.6019 and no pending update restart. Final integrity acceptance of that VM was not completed. Saved state retained before Hyper-V installation; resume untested. Chose clean Hyper-V evaluation without disabling host security controls. No definitive causal attribution or controlled comparative benchmark.

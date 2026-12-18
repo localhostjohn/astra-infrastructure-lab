@@ -54,3 +54,7 @@ These commands require suitable privileges and tools. Avoid collecting or publis
 - [ ] One unsuccessful out-of-scope test.
 - [ ] Scheduled-task identity and success/failure observations.
 - [ ] Recovery/revocation test and dated result.
+
+## Generation 4 pilot — 18 December 2026
+
+[ASTRA-CR-014](gen4-rbac-implementation.md) records the new Hyper-V directory's 24 disabled workforce identities and 3 separate disabled pilot identities, 15 custom security groups, AGDLP nesting and two scoped domain delegation ACEs. Group memberships and DACL inheritance were verified; no effective password reset/unlock, out-of-scope denial, resource access or revocation was tested. Use the specific CR-014 test matrix before accepting effective delegation. Historical service-account evidence above is unchanged.

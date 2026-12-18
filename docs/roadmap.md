@@ -176,3 +176,49 @@ The objective is not to maximise the number of services in Astra. The objective 
 **Documentation published:** [Windows Server & Virtualisation](windows-server/README.md) now provides separate VirtualBox and Azure IaaS runbooks, AD DS/DNS and GPO/security notes, and a validation/recovery register. This completes the documentation **structure**, not the live testing.
 
 **Next acceptance gates:** inventory the real VirtualBox and Azure VM configuration privately; verify AD DS/DNS health, effective GPO application, permitted/denied delegated actions and scheduled-task identity; then run one safe disposable recovery test. Publish dated, sanitised evidence in the [validation register](windows-server/validation-and-recovery.md). Do not claim the Azure and VirtualBox labs are joined, replicated, continuously online or production-ready without evidence.
+
+
+## Windows infrastructure workstream — December 2026 update
+
+The local Generation 4 directory build is the current Windows professional-development priority; this does not invalidate the separate Pi or Azure workstreams. See the [Generation 4 foundation checkpoint](windows-server/gen4-foundation.md) and [phased directory roadmap](windows-server/gen4-directory-design.md). Complete AD foundations before enterprise storage or clustering; dates are flexible.
+
+## Generation 4 acceptance — 16 December 2026 (historical)
+
+CR-007 through CR-011 completed on the fresh Hyper-V build. CR-012 local offline export completed; independent copy and restore test pending. See [architecture](windows-server/gen4-hyperv-architecture.md), [patch validation](windows-server/gen4-patch-management.md) and [recovery baseline](windows-server/gen4-recovery-baseline.md). Next: verify startup, networking and credential recovery; manually install AD DS/DNS (CR-005), promote forest (CR-006), validate DNS and directory health, then implement OUs/groups/GPOs and client join. Hybrid identity, storage and clustering remain gated on directory foundations. Earlier Azure and Pi plans remain separate.
+
+### Revised directory design and scope control
+
+The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a custom Accounts OU directly beneath the domain root, alongside Devices, Servers, Groups, Administration and other planned OUs. Preserve the built-in Users container and Domain Controllers OU. CR-013–015 follow forest validation. CR-016–019 (Tailscale subnet routing, grants, split DNS and security validation) remain deferred; dedicated always-on hardware and a secondary DC are parked. Prioritise the current Hyper-V DC01 build without hardware expansion.
+
+
+## Generation 4 implementation — 17 December 2026
+
+| Workstream | Status |
+|---|---|
+| CR-005 AD DS role / CR-006 forest | Implemented; core checks passed with exceptions recorded |
+| DNS / NTP / AD sites | Implemented and validated at checkpoint |
+| INC-005 / INC-006 | Recovery verified; root-cause and recurrence follow-up outstanding |
+| Post-promotion system-state backup | Successful; one catalogue version verified, 17.71 GiB free-space decrease |
+| CR-013 enterprise OUs | Implemented and accepted; 45 total OUs protected; repeat run 0 created / 36 skipped |
+| CR-014 / CR-015 | Next: RBAC and delegation; then GPO and client testing |
+
+See [directory implementation](windows-server/gen4-directory-implementation.md) and [system-state backup](windows-server/gen4-system-state-backup.md). Recheck DFSREvent after its event window, validate automatic NTP recovery, review LDAP/storage/VBS warnings, verify credentials privately, configure backup schedule and independent copy, and test restoration in isolation. No second DC, hybrid sync or VPN expansion yet. Keep AZ-104 and Azure learning as a separate January priority.
+
+See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation.md) and [public OU provisioning example](../scripts/New-AstraOUStructure.ps1). Refresh the post-promotion recovery baseline after directory changes; restore testing remains outstanding.
+
+## Generation 4 implementation — 18 December 2026
+
+| Workstream | Status |
+|---|---|
+| Core services and targeted DCDiag | Passed; full historical event/warning retest outstanding |
+| CR-013 OU baseline | 45/45 protections rechecked |
+| Recovery baseline | Two system-state versions listed; third post-CR-014 version partial, System State absent |
+| CR-014 workforce, roles, AGDLP | Provisioned; membership checks passed |
+| CR-014 delegated Service Desk pilot | Two scoped ACEs and inheritance verified; effective allow/deny and revocation not yet tested |
+| INC-006 | Startup failure repeated; manual recovery verified |
+| INC-007 | PowerShell ADSI adapter corrected; structural retest passed |
+| INC-008 | Partial system-state backup failure; read-only investigation performed; independent preservation and controlled retest pending |
+| CR-015 | Planned after effective-access acceptance: staged GPO and domain client |
+| File shares / Entra / Intune / VPN / second DC | Deferred pending foundation acceptance |
+
+See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Protect existing recovery points and resolve [INC-008](windows-server/incidents/ASTRA-INC-008.md) before further directory changes. Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.
