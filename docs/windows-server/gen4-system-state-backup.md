@@ -47,3 +47,20 @@ These read-only checks were executed inside the authorized guest. Catalogue avai
 - Preserve pre-AD export as historical rollback asset; it cannot recover post-promotion directory state.
 
 Next directory change: CR-013, after documenting evidence and privately confirming recovery credentials.
+
+## 18 December 2026 — Recovery baseline refresh
+
+An attempted refresh after OU provisioning on 17 December did not produce a new catalogue version (last operation unsuccessful; no operation in progress). The earlier valid backup remained listed. A new system-state backup on 18 December completed successfully before CR-014 provisioning.
+
+| Check | Observed |
+|---|---|
+| Version identifier | 12/18/2026-19:22 |
+| Start / reported completion | 19:22:37 / 19:56 (approximately 33 minutes) |
+| Catalogue versions | 2: 17 December 20:41 and 18 December 19:22 |
+| LastBackupResultHR / DetailedHR | 0 / 0 |
+| CurrentOperationStatus | NoOperationInProgress |
+| Catalogue recovery categories | Volumes, files, applications, system state |
+| Later destination free space | 39.6 GiB of 63.98 GiB |
+| Recurring schedule | None |
+
+Second catalogue version protects the OU baseline before user/group/delegation work. A further system-state backup was initiated at the 20:56 checkpoint after CR-014; **completion and catalogue verification pending**. No restore, independent offline copy or full-server recovery has been demonstrated. Monitor guest and host capacity before further versions; do not delete the last known-good version just to reclaim space.

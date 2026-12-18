@@ -31,3 +31,7 @@ Get-ADOrganizationalUnit -Filter * -Properties ProtectedFromAccidentalDeletion |
 ```
 
 See [directory design](gen4-directory-design.md) for the full reference tree. The first system-state backup predates CR-013; refresh the recovery baseline after significant changes. Independent backup copy, restore testing and recovery credential confirmation remain outstanding. Next: CR-014 — test users, security groups, AGDLP and scoped delegation, including permitted/denied access tests.
+
+## Follow-up — 18 December 2026
+
+All 45 OU protections rechecked; targeted directory health tests passed. Updated system-state backup verified before CR-014. See [RBAC and delegated administration](gen4-rbac-implementation.md) and [backup refresh](gen4-system-state-backup.md).

@@ -205,3 +205,19 @@ The [enterprise OU design](windows-server/gen4-directory-design.md) now uses a c
 See [directory implementation](windows-server/gen4-directory-implementation.md) and [system-state backup](windows-server/gen4-system-state-backup.md). Recheck DFSREvent after its event window, validate automatic NTP recovery, review LDAP/storage/VBS warnings, verify credentials privately, configure backup schedule and independent copy, and test restoration in isolation. No second DC, hybrid sync or VPN expansion yet. Keep AZ-104 and Azure learning as a separate January priority.
 
 See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation.md) and [public OU provisioning example](../scripts/New-AstraOUStructure.ps1). Refresh the post-promotion recovery baseline after directory changes; restore testing remains outstanding.
+
+## Generation 4 implementation — 18 December 2026
+
+| Workstream | Status |
+|---|---|
+| Core services and targeted DCDiag | Passed; full historical event/warning retest outstanding |
+| CR-013 OU baseline | 45/45 protections rechecked |
+| Recovery baseline | Two catalogue-verified backups; post-CR-014 refresh pending |
+| CR-014 workforce, roles, AGDLP | Provisioned; membership checks passed |
+| CR-014 delegated Service Desk pilot | Two scoped ACEs and inheritance verified; effective allow/deny and revocation not yet tested |
+| INC-006 | Startup failure repeated; manual recovery verified |
+| INC-007 | PowerShell ADSI adapter corrected; structural retest passed |
+| CR-015 | Planned after effective-access acceptance: staged GPO and domain client |
+| File shares / Entra / Intune / VPN / second DC | Deferred pending foundation acceptance |
+
+See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.

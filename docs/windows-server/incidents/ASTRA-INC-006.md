@@ -14,3 +14,9 @@ The root PDC was configured with a single external NTP peer in client mode (0x8)
 Final DC locator returned TIMESERV and GTIMESERV; reliable time service reported. No firewall changes or further reboot required. Immediate failure was DNS resolution; likely startup dependency timing, underlying cause not conclusively isolated. Earlier stripchart samples proved reachability but use different source-port behavior from Windows Time; actual external synchronization subsequently confirmed. Do not hard-code a resolved public IP.
 
 Follow-up: verify automatic synchronization after planned restart, monitor offset and time events, configure multiple suitable peers for resilience, verify domain member synchronization when clients exist. AnnounceFlags 5 observed; review reliable advertising behavior during upstream loss. No claim of redundant or production-ready time infrastructure.
+
+## Recurrence — 18 December 2026
+
+At startup (19:15), Event 134 recurred with the same name-resolution failure; peer Pending, Local CMOS Clock and last sync error 1. External name resolution succeeded when checked later. Guarded manual rediscovery at 19:20:57 recovered the external source, active client-mode peer, stratum 5 and last sync error 0. A subsequent source query also confirmed the external peer.
+
+Repeated startup recovery failure is now observed rather than a one-off. DNS readiness is a plausible contributor; root cause is not conclusively established. Automatic recovery after cold start, redundant suitable peers and reliable-time advertising during upstream loss remain open. Do not mark this incident permanently resolved on the basis of manual resynchronization alone.
