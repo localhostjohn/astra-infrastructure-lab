@@ -2,7 +2,7 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** 18 December 2026 — Hyper-V forest, DNS, site topology and OU hierarchy verified; RBAC provisioning and structural delegation checks passed. Two system-state backups catalogue-verified; post-change refresh pending. Automatic NTP recovery, effective access, restore testing and security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
+**Evidence state:** 18 December 2026 — Hyper-V forest, DNS, site topology and OU hierarchy verified; RBAC provisioning and structural delegation checks passed. Two earlier system-state backups remain listed; the post-change version is partial and lacks System State. Automatic NTP recovery, effective access, restore testing and security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
 
 ## Purpose
 
@@ -109,7 +109,8 @@ Core checks passed with recorded exceptions. The historical DFSREvent failure ne
 - [CR-014 RBAC and scoped administration](gen4-rbac-implementation.md) — 27 synthetic disabled users, 15 security groups, 25 direct assignments, two group nesting relationships and two scoped delegation ACEs verified structurally.
 - [INC-007 PowerShell ADSI adapter incident](incidents/ASTRA-INC-007.md) — corrected implementation verified by ACL inspection.
 - [INC-006 NTP recurrence](incidents/ASTRA-INC-006.md) — recovered by manual rediscovery; permanent startup recovery still open.
-- [Backup refresh](gen4-system-state-backup.md) — two verified catalogue versions; post-CR-014 backup pending.
+- [Backup refresh](gen4-system-state-backup.md) — two earlier system-state versions remain available in the catalogue; third partial version lacks System State.
+- [INC-008 partial system-state backup failure](incidents/ASTRA-INC-008.md) — root cause open; preserve earlier recoveries before retry.
 - [PowerShell automation catalogue](../../scripts/README.md) — six local scripts recorded; environment-bound source retained privately pending public review.
 
-Next: effective positive/negative delegation and revocation tests, then CR-015 GPO and domain-client pilot. No effective access, resource permissions, hybrid identity or restore acceptance claimed.
+Next: protect existing recovery points and resolve INC-008, then effective positive/negative delegation and revocation tests, followed by CR-015 GPO and domain-client pilot. No effective access, resource permissions, hybrid identity or restore acceptance claimed.

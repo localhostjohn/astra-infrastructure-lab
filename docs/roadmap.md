@@ -212,12 +212,13 @@ See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation
 |---|---|
 | Core services and targeted DCDiag | Passed; full historical event/warning retest outstanding |
 | CR-013 OU baseline | 45/45 protections rechecked |
-| Recovery baseline | Two catalogue-verified backups; post-CR-014 refresh pending |
+| Recovery baseline | Two system-state versions listed; third post-CR-014 version partial, System State absent |
 | CR-014 workforce, roles, AGDLP | Provisioned; membership checks passed |
 | CR-014 delegated Service Desk pilot | Two scoped ACEs and inheritance verified; effective allow/deny and revocation not yet tested |
 | INC-006 | Startup failure repeated; manual recovery verified |
 | INC-007 | PowerShell ADSI adapter corrected; structural retest passed |
+| INC-008 | Partial system-state backup failure; read-only investigation performed; independent preservation and controlled retest pending |
 | CR-015 | Planned after effective-access acceptance: staged GPO and domain client |
 | File shares / Entra / Intune / VPN / second DC | Deferred pending foundation acceptance |
 
-See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.
+See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Protect existing recovery points and resolve [INC-008](windows-server/incidents/ASTRA-INC-008.md) before further directory changes. Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.

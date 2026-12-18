@@ -110,7 +110,7 @@ This new Hyper-V workstream is separate from the earlier VirtualBox/Azure regist
 | Effective permitted/denied delegation and revocation | Not run | [CR-014 test matrix](gen4-rbac-implementation.md) |
 | NTP automatic cold-start recovery | Failed at checkpoint; manual recovery passed | [INC-006](incidents/ASTRA-INC-006.md) |
 | Pre-CR-014 system-state backup / catalogue | Pass | [Backup](gen4-system-state-backup.md) |
-| Post-CR-014 backup / catalogue | Pending | [Backup](gen4-system-state-backup.md) |
+| Post-CR-014 backup / catalogue | Failed (partial, System State absent) | [INC-008](incidents/ASTRA-INC-008.md) |
 | Isolated restore; client sign-in; effective GPO/SMB; hybrid identity | Not run | [Directory design](gen4-directory-design.md) |
 
 No additional live tests were run as part of the documentation edit.
