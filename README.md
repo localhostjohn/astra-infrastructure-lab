@@ -1,204 +1,99 @@
-# Astra Infrastructure Lab
+# ASTRA | Infrastructure Engineering Portfolio
 
-A personal infrastructure engineering lab covering Windows Server, Active Directory, Microsoft Azure, networking, Linux, containers, monitoring, automation and operational troubleshooting.
+**Azure infrastructure · Enterprise networking · Secure hybrid infrastructure**
 
-**Status:** Active learning project. This repository is a documentation-first portfolio, not a production deployment package. Some exercises have been completed in the lab, while others are planned or still require validation. The distinction is recorded below.
+ASTRA is my independent engineering lab and professional portfolio. I use it to design, implement, troubleshoot and validate enterprise-style infrastructure, with Microsoft Azure as my primary cloud learning platform and networking as my technical specialism.
 
-## Purpose
+I'm John Weekes, an IT professional developing my infrastructure engineering skills through a Network Engineer degree apprenticeship, technical certifications and practical lab work. ASTRA is a personal environment, not an employer system or a production-ready deployment package.
 
-The aim is to develop practical infrastructure skills by building services, understanding their dependencies, applying security controls, validating changes and documenting recovery and troubleshooting. The lab provides a controlled environment for learning enterprise-style administration without using employer infrastructure.
+## Start here
 
-## Portfolio overview
+| Explore | What you'll find |
+| --- | --- |
+| [Reference architecture](docs/architecture.md) | Hyper-V, Azure, private networking, Linux services and planned hybrid identity |
+| [Current Windows foundation](docs/windows-server/README.md) | AD DS, DNS, Hyper-V, Group Policy, change records and incidents |
+| [Azure infrastructure as code](infra/bicep/README.md) | Parameterised Bicep network foundation and deployment guidance |
+| [Network troubleshooting toolkit](tools/network-triage/README.md) | Reusable PowerShell network diagnostics and test evidence |
+| [Engineering journal](docs/engineering-journal/README.md) | Architecture decisions, experiments and operational lessons |
+| [Roadmap](docs/roadmap.md) | Current priorities, validation gates and future development |
 
-| Workstream | Current evidence-based status | Learning focus |
+## Latest engineering milestone — 19 December 2026
+
+**Generation 4: Windows Server, Active Directory and a managed pilot workstation.** A fresh Hyper-V build replaced the earlier VirtualBox directory workstream. The following results are recorded at their dated lab checkpoints.
+
+| Capability | Evidence-based result |
+| --- | --- |
+| [AD DS and DNS](docs/windows-server/gen4-directory-implementation.md) | Forest, FSMO ownership, forward and reverse DNS, AD sites and targeted DC health checks validated |
+| [Enterprise OU design — CR-013](docs/windows-server/gen4-ou-implementation.md) | 44 custom OUs; 45 total protected; repeat child-OU provisioning created none |
+| [RBAC — CR-014](docs/windows-server/gen4-rbac-implementation.md) | 27 synthetic identities, 15 custom security groups, departmental/resource nesting and scoped delegation ACEs verified structurally; effective delegation tests pending |
+| [Client and Group Policy — CR-015](docs/windows-server/gen4-client-policy-implementation.md) | Windows 11 domain join, secure channel, OU placement, positive/negative user-policy tests and disabled test-account cleanup passed |
+| [System-state recovery](docs/windows-server/gen4-system-state-backup.md) | Successful controlled backup retry after a partial failure; three catalogue versions list System State; pre-join recovery point, no restore proven |
+
+**Outstanding:** effective delegated reset/unlock, out-of-scope denial and revocation; post-join backup baseline; automatic time recovery; independent backup copies and isolated restore testing. No file-share permission acceptance, hybrid identity deployment or production readiness is claimed.
+
+## Engineering workstreams
+
+| Workstream | Recorded evidence or design | Status / next gate |
 | --- | --- | --- |
-| Windows Server & AD DS | Lab server deployed; domain administration and delegated-account exercises completed | Identity, DNS, OUs, security groups and permissions |
-| Group Policy | Multiple policies configured; USB restriction/exception and shared-drive exercises undertaken | Policy scope, filtering, testing and rollback |
-| Intune & Conditional Access | Astra baseline policy catalogue documented; implementation and validation still pending | Endpoint management, compliance, strong authentication, staged rollout and evidence |
-| Service accounts | Dedicated account/group and scheduled-task exercise completed and validated | Least privilege and non-interactive logon |
-| Azure | Windows Server VM and supporting cloud networking used for lab administration | Compute, virtual networking, access and cost awareness |
-| Raspberry Pi | Pi 5, Docker, Portainer, Tailscale subnet routing and private remote access configured; service access validated from an iPhone over cellular; self-hosted RustDesk server deployed and Windows client registration validated | Linux, containers, private networking, remote administration and endpoint control |
-| Private DNS & TLS | AdGuard Home provides DNS; Tailscale Split DNS resolves the private home.arpa namespace; Nginx Proxy Manager serves trusted HTTPS using the Astra Root CA | DNS architecture, certificate trust, private service naming and secure remote access |
-| Monitoring | Prometheus/Grafana monitoring added alongside Uptime Kuma; host dashboard work completed, with alerting and controlled-outage validation still in progress | Metrics, dashboards, availability, alerting and incident response |
-| Backup | Scheduled backup, retention dry run and isolated test-file restore recorded; integrity and application recovery outstanding | Backup design, retention and restore verification |
-| Discord automation | Astra server structure successfully bootstrapped with a reusable Python/JSON tool; generic version retained under `tools/` | Automation, configuration-as-code concepts, permissions and repeatability |
-| Entra synchronisation | Planned; no completed end-to-end hybrid identity validation claimed | Identity lifecycle and hybrid architecture |
-| VLAN segmentation | Planned; not claimed as implemented on the home network | Routing, switching and trust boundaries |
-| Infrastructure as code | Learning roadmap | Terraform, Bicep and repeatable deployment |
+| Windows infrastructure | [Generation 4 Hyper-V](docs/windows-server/gen4-hyperv-architecture.md), AD DS, DNS, domain workstation | Pilot validated; complete delegation and recovery acceptance |
+| Azure | [Earlier VM exercise](docs/windows-server/azure-vm-deployment.md), [Bicep network foundation](infra/bicep/README.md) | Historical VM state unverified; continue bounded Azure practice |
+| Enterprise networking | [Private remote access](docs/remote-access.md), [travel router](raspberry-pi/travel-router/README.md), [network diagnostics](tools/network-triage/README.md) | Private-access path validated at checkpoint; routed hybrid connectivity and segmentation are planned |
+| Identity and security | [Two-tier PKI](docs/engineering-journal/decisions/ADR-002-two-tier-pki-selective-mtls.md), [selective mTLS](docs/engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md) | Specific certificate trust and Portainer protection tests recorded |
+| Endpoint management | [Intune and Conditional Access baseline](docs/intune/README.md) | Design and staged validation plan; no completed hybrid enrolment or sync claimed |
+| Automation | [PowerShell](scripts/README.md), [Bicep](infra/bicep/README.md), [network triage](tools/network-triage/README.md), [documentation utilities](tools/astra-docs/README.md) | Reviewed examples and mocked tests; live execution and repeatability tracked separately |
+| Linux operations | [Pi services and Docker operations](docs/operations.md) | Private service access and historical operations evidence; alerting and application recovery need validation |
+| Backup and resilience | [Restic test-file recovery](evidence/2026-09-09-raspberry-pi-backup-recovery.md), [DC backup record](docs/windows-server/gen4-system-state-backup.md) | Selected file restore verified historically; DC restoration and independent copies outstanding |
 
-These are summaries of previous lab exercises, not a claim that the entire environment is currently online or that all components have passed production acceptance testing. Screenshots and test results will be added only after they have been reviewed and sanitised.
+Historical results establish what was observed when tested, not that each system is currently running. Proposed architecture is not deployment evidence.
 
-## Current Windows infrastructure milestone — 19 December 2026
+## Selected engineering evidence
 
-Generation 4 uses a fresh Hyper-V Windows Server foundation, replacing the earlier VirtualBox build as the active workstream. AD DS forest promotion, FSMO ownership, forward/reverse DNS, external PDC time synchronization and AD site topology were validated at checkpoints; automatic NTP startup recovery remains unproven. CR-013: 44 custom OUs, 45 protected total. [CR-014](docs/windows-server/gen4-rbac-implementation.md): 27 synthetic identities, 15 custom security groups, verified membership nesting and two scoped delegation ACEs; effective delegated access and revocation still pending. [CR-015 client and policy acceptance](docs/windows-server/gen4-client-policy-implementation.md): Windows 11 domain join, secure channel, computer OU placement, positive and negative user-policy tests and disabled test-account cleanup passed. [INC-008](docs/windows-server/incidents/ASTRA-INC-008.md) backup functionality recovered on controlled retry: four catalogue versions, three listing System State; root cause open. A [pre-join cold export](docs/windows-server/gen4-recovery-baseline.md) passed VHDX checks, but independent copies and isolated restore remain unverified. Next: post-join recovery baseline, effective CR-014 delegation and revocation, durable NTP recovery and backup policy; defer file services/hybrid expansion while prioritising AZ-104. No production readiness is claimed.
+| Evidence | Why it matters |
+| --- | --- |
+| [CR-015 — Client join and user-policy acceptance](docs/windows-server/gen4-client-policy-implementation.md) | Positive and negative scope testing; verifies behaviour, not just configuration |
+| [INC-008 — Partial system-state backup failure](docs/windows-server/incidents/ASTRA-INC-008.md) | Investigation, contradictory catalogue/summary evidence and controlled successful retry, with root cause unconfirmed |
+| [INC-007 — Delegation script error](docs/windows-server/incidents/ASTRA-INC-007.md) | Diagnosis, corrected implementation and scoped ACL verification |
+| [Network triage test evidence](evidence/2026-10-02-network-triage-tests.md) | Repeatable, read-only diagnostic automation and documented test boundaries |
+| [PKI and Portainer upgrade validation](docs/engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md) | Certificate-based access control, negative testing and recovery-path preservation |
+| [AD inventory mocked Pester tests](evidence/2026-09-08-ad-inventory-unit-tests.md) | Unit-test evidence; separate from live AD script acceptance |
+| [Restic backup and selected-file restoration](evidence/2026-09-09-raspberry-pi-backup-recovery.md) | Recovery verified for an isolated test file; not complete application recovery |
 
-## Historical portfolio milestone — September 2026
+See the [validation standard](docs/validation.md), [Windows acceptance register](docs/windows-server/validation-and-recovery.md) and [evidence index](evidence/README.md) for detailed status.
 
-Astra's remote-access path is now validated end-to-end. The Raspberry Pi advertises the home LAN as a Tailscale subnet route, the route is approved in the Tailscale admin console, and Tailscale Split DNS sends queries for the private home.arpa namespace to AdGuard Home. Nginx Proxy Manager terminates HTTPS for the private service portal using an Astra-issued wildcard certificate chained to the Astra Root CA. An authorised iPhone successfully loaded the private portal over cellular data with Tailscale enabled.
+## Professional development roadmap
 
-The exact private DNS names, home IP addresses, certificate material and device identifiers are intentionally not published in this repository. The public documentation records the architecture and validation outcome without exposing the live environment.
+| Stage | Learning focus |
+| --- | --- |
+| Current | Complete the scoped AD delegation/recovery checks and prioritise AZ-104 preparation |
+| Next | Azure administration practice: compute, networking, identity, storage, governance, monitoring, backup and Bicep |
+| Later | AZ-700 networking, private connectivity, routing and network security |
+| Long term | Architecture and automation; AZ-305 as experience develops |
 
-A self-hosted RustDesk OSS service has also been added to the Pi as the remote endpoint-control layer. On 27 September 2026 the Windows client successfully registered through Tailscale and reached the Ready state. This checkpoint proves server/client registration only; MacBook Neo configuration, unattended-access validation and an off-site remote-control session are intentionally left as the next RustDesk test rather than being claimed as complete.
+AZ-900 is completed; AZ-104 is in preparation. AZ-700 and AZ-305 are future goals, not earned certifications. Dates and infrastructure expansion are conditional on acceptance, capacity and cost.
 
+## Repository guide
 
+| Directory | Purpose |
+| --- | --- |
+| [docs/](docs/) | Architecture, runbooks, security, roadmap and engineering journal |
+| [docs/windows-server/](docs/windows-server/) | Generation 4 and separate historical VirtualBox/Azure evidence |
+| [infra/bicep/](infra/bicep/README.md) | Azure infrastructure as code |
+| [scripts/](scripts/README.md) and [tests/](tests/) | PowerShell and other reusable scripts, with tests |
+| [tools/](tools/) | Diagnostic and engineering utilities |
+| [raspberry-pi/](raspberry-pi/) | Pi-specific projects and operational notes |
+| [evidence/](evidence/README.md) | Dated test records and evidence templates |
+| [examples/](examples/README.md) | Sanitised examples |
 
-Recorded evidence covers a successful scheduled encrypted Restic backup to Azure, a retention dry run with no deletions, and an isolated disposable-file restore verified by matching SHA-256 hashes and byte comparison. These results demonstrate backup execution and recovery of the selected test file, not complete application recovery. See the [9 September backup and recovery evidence](evidence/2026-09-09-raspberry-pi-backup-recovery.md).
+The [historical portfolio baseline](docs/portfolio-history-2026.md) preserves the earlier overview.
 
-The read-only AD inventory script also has [six passing local mocked Pester tests recorded on 8 September](evidence/2026-09-08-ad-inventory-unit-tests.md). Live AD execution and CI success remain separate, unverified claims.
+## Engineering method and publication
 
-A reusable [Discord Server Bootstrapper](tools/discord-server-bootstrapper/README.md) has now been added after successfully completing the Astra server-structure build. It uses a JSON layout, local `.env` secrets, preview/apply modes, explicit confirmation and non-destructive reruns. See the [Discord bootstrapper evidence note](evidence/2026-09-09-discord-server-bootstrapper.md).
+Design → implement → validate → operate → improve → document.
 
-**Next milestone:** complete alert routing and perform a bounded outage of one disposable container, documenting healthy → down → recovered monitoring states, detection delay, rollback and lessons learned. No essential service or remote-access dependency should be stopped. Repository integrity and application-level restore validation remain outstanding.
+Each significant change records the requirements, design decision, implementation, test result, rollback or recovery plan, and lessons learned. This repository deliberately distinguishes **configured**, **validated at checkpoint**, **historical**, and **planned** work.
 
-See the [detailed evidence checklist and controlled outage plan](evidence/portfolio-evidence-checklist.md) for completed evidence, remaining checks, safety gates and acceptance criteria.
+All public examples use sanitised identifiers. No employer infrastructure, credentials, private keys, live AD exports or backup archives belong in this repository. See [SECURITY.md](SECURITY.md). Work only in environments you own or are authorised to test.
 
-## Astra Engineering Journal
+Related projects: [AZ-104 Sprint](https://github.com/localhostjohn/az-104-sprint) · [Entra Dynamic Group Rule Builder](https://github.com/localhostjohn/Entra-Dynamic-Group-Rule-Builder) · [Astra DNS Blocklist](https://github.com/localhostjohn/astra-blocklist) · [Ethical Hacking Command Reference](https://github.com/localhostjohn/ethical-hacking-command-reference).
 
-The [Astra Engineering Journal](docs/engineering-journal/README.md) records the reasoning behind significant changes as the lab evolves. It complements the stable documentation and reviewed evidence by capturing problems, constraints, options considered, architecture decisions, experiments, measurements, failures, lessons learned and next actions.
-
-A new [Astra Intune Baseline](docs/intune/README.md) now defines the proposed endpoint-management and Conditional Access policy stack. It deliberately separates design from validated deployment, with a policy register and rollout/evidence model so future Intune work can be tested safely before automation.
-
-The journal includes:
-
-- chronological engineering entries;
-- Architecture Decision Records (ADRs);
-- repeatable experiment records;
-- research notes;
-- periodic engineering reflections.
-
-This creates a traceable path from **problem → decision → implementation → validation → evidence → reflection** while keeping proposed work clearly separate from validated results. It also preserves research-ready material that may later support a degree project or dissertation without claiming that the lab automatically satisfies any academic assessment requirement.
-
-## Reference architecture
-
-The diagram below is an illustrative portfolio design, not a copy of my actual network. It uses fictional names and addresses. Only the relationships documented as completed should be treated as implemented.
-
-```mermaid
-flowchart TB
-    A[Administrator workstation] --> B[Private management access]
-    B --> C[Azure lab network]
-    B --> D[Home lab network]
-    C --> E[Windows Server / AD DS]
-    E --> F[Lab users and computers]
-    D --> G[Raspberry Pi 5]
-    G --> H[Docker / Portainer]
-    H --> I[Uptime Kuma]
-    G --> RD[RustDesk hbbs / hbbr]
-    RD -. Windows registration validated .-> A
-    G --> N[Prometheus / Grafana]
-    N --> O[Metrics dashboards]
-    N -. alerting validation in progress .-> P[Discord operations channels]
-    H -. DNS filtering workstream .-> J[AdGuard Home]
-    G --> K[Backup repository]
-    E -. Planned and subject to validation .-> L[Microsoft Entra ID]
-    D -. Planned segmentation .-> M[VLANs and routed subnets]
-```
-
-See [Architecture](docs/architecture.md) and [Remote Access](docs/remote-access.md) for trust boundaries, private DNS, Tailscale routing and certificate considerations.
-
-## Repository structure
-
-```text
-astra-infrastructure-lab/
-├── README.md
-├── SECURITY.md
-├── .gitignore
-├── docs/
-│   ├── architecture.md
-│   ├── active-directory.md
-│   ├── operations.md
-│   ├── backup-recovery.md
-│   ├── raspberry-pi-operations.md
-│   ├── remote-access.md
-│   ├── validation.md
-│   ├── roadmap.md
-│   ├── intune/
-│   │   ├── README.md
-│   │   ├── policy-register.md
-│   │   ├── conditional-access-baseline.md
-│   │   ├── device-management-baseline.md
-│   │   └── rollout-validation.md
-│   └── engineering-journal/
-│       ├── README.md
-│       ├── entries/
-│       ├── decisions/
-│       ├── experiments/
-│       ├── research-notes/
-│       └── reflections/
-├── scripts/
-│   ├── README.md
-│   ├── Get-AstraADHealth.ps1
-│   └── Run-AstraResticRestoreDrill.sh
-├── tests/
-│   └── Get-AstraADHealth.Tests.ps1
-├── tools/
-│   └── discord-server-bootstrapper/
-│       ├── README.md
-│       ├── setup.py
-│       ├── layout.py
-│       ├── layout.json
-│       ├── requirements.txt
-│       └── tests/
-├── evidence/
-│   ├── README.md
-│   ├── 2026-09-08-ad-inventory-unit-tests.md
-│   ├── 2026-09-09-raspberry-pi-backup-recovery.md
-│   ├── 2026-09-09-discord-server-bootstrapper.md
-│   ├── portfolio-evidence-checklist.md
-│   └── backup-restore-evidence-template.md
-└── examples/
-    └── README.md
-```
-
-This repository intentionally does not contain live deployment secrets, actual AD exports, production policies, private DNS records or real backup archives. Future scripts and infrastructure-as-code examples will be added only after review and lab validation.
-
-## What the project demonstrates
-
-The emphasis is on infrastructure engineering rather than simply installing products. Each workstream should demonstrate requirements, design choices, implementation, security considerations, evidence of testing, failure handling and lessons learned.
-
-The [Active Directory](docs/active-directory.md) notes record identity and policy exercises. The [Astra Intune Baseline](docs/intune/README.md) documents the proposed Conditional Access, compliance, endpoint-security, update, application and BYOD controls together with a staged validation model. [Operations](docs/operations.md) covers Linux, containers and service operations. [Backup and Recovery Engineering](docs/backup-recovery.md) separates backup execution, retention, repository integrity and recovery, with a reusable disposable restore drill. [Remote Access](docs/remote-access.md) records the validated private-access, Split DNS and TLS architecture. [Validation](docs/validation.md) defines how results are recorded without inventing test outcomes. The [Roadmap](docs/roadmap.md) separates completed work from the next stages of learning. The [Engineering Journal](docs/engineering-journal/README.md) preserves the reasoning, decisions, experiments and reflections behind significant changes. The [Discord Server Bootstrapper](tools/discord-server-bootstrapper/README.md) provides a reusable automation example for configuration-driven service setup.
-
-## First practical automation example
-
-The [read-only AD inventory script](scripts/README.md) provides a concrete, reviewable starting point for PowerShell automation. It collects domain, forest and domain-controller metadata, supports optional replication-failure queries, and includes mocked Pester tests. It does not change directory objects or write files unless a local report path is explicitly supplied. Six local mocked tests are [recorded as passed](evidence/2026-09-08-ad-inventory-unit-tests.md); live-lab execution and CI success are not yet verified.
-
-## Network troubleshooting automation
-
-[Astra Network Triage](tools/network-triage/README.md) collects read-only Windows network configuration, name-resolution, ICMP, TCP and optional HTTP/HTTPS evidence for a selected service. It includes structured reports, next-check guidance, mocked and loopback tests, and [planned controlled fault scenarios](tools/network-triage/LAB-SCENARIOS.md). Runtime and lab validation are tracked separately; illustrative output is not live evidence.
-
-## Getting started
-
-This is not a one-command deployment. Begin with the reference architecture and select a single workstream. Use isolated lab infrastructure, take a suitable snapshot or backup, and follow the relevant official product documentation. Replace every example hostname, domain and IP address with values appropriate to your own authorised lab.
-
-For Windows Server work, start with a disposable VM and a lab-only directory. For Linux work, use a separate test VM or Pi where a mistake cannot interrupt essential home services. Never paste example commands into an employer environment or expose management services to the public internet.
-
-## Related projects
-
-- [Entra Dynamic Group Rule Builder](https://github.com/localhostjohn/Entra-Dynamic-Group-Rule-Builder)
-- [AZ-104 Sprint](https://github.com/localhostjohn/az-104-sprint)
-- [Astra DNS Blocklist](https://github.com/localhostjohn/astra-blocklist)
-- [Ethical Hacking Command Reference](https://github.com/localhostjohn/ethical-hacking-command-reference)
-
-## References
-
-- [Microsoft Learn: Windows Server](https://learn.microsoft.com/windows-server/)
-- [Microsoft Learn: Active Directory Domain Services](https://learn.microsoft.com/windows-server/identity/ad-ds/)
-- [Microsoft Learn: Azure](https://learn.microsoft.com/azure/)
-- [Microsoft Learn: Microsoft Entra](https://learn.microsoft.com/entra/)
-- [Microsoft Learn: Microsoft Intune](https://learn.microsoft.com/mem/intune/)
-- [Microsoft Learn: Conditional Access](https://learn.microsoft.com/entra/identity/conditional-access/)
-- [Docker documentation](https://docs.docker.com/)
-- [Tailscale documentation](https://tailscale.com/kb/)
-- [Prometheus documentation](https://prometheus.io/docs/)
-- [Grafana documentation](https://grafana.com/docs/)
-- [Restic documentation](https://restic.readthedocs.io/)
-
-## Security and publication
-
-See [SECURITY.md](SECURITY.md). All public examples are based on personal lab environments or fictional data. Employer infrastructure, internal configuration, credentials and confidential information are not published here.
-
-Maintained by John Weekes as a personal learning portfolio. The repository is not affiliated with or endorsed by the vendors whose products are referenced.
-
-
-## Windows Server and virtualisation documentation
-
-The [Windows Server & Virtualisation documentation](docs/windows-server/README.md) covers the current Hyper-V foundation, historical VirtualBox and separate personal Azure IaaS Windows Server lab workstreams, AD DS/DNS, Group Policy, least-privilege delegation and a validation/recovery runbook. Historical exercises are distinguished from current configuration and tests that have not been rerun. These documents are a portfolio evidence framework, **not a claim of production ownership or completed live acceptance testing**.
+Maintained by John Weekes. Independent personal portfolio; no employer or vendor endorsement implied.

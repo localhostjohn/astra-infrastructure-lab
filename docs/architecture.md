@@ -1,77 +1,147 @@
-# Reference Architecture
+# ASTRA — Reference Architecture
 
-## Scope and assumptions
+**Portfolio checkpoint: 19 December 2026.** This is a sanitised logical view of separate personal lab workstreams, not a live inventory. Solid connections show the documented relationship within a workstream; dashed connections show a proposed or only partially validated relationship. No home-to-Azure VPN, Hyper-V-to-Pi routing or hybrid identity integration is assumed.
 
-This document describes an illustrative infrastructure lab. It is not a live network inventory, and its addresses, hostnames and domain are fictional. The Windows and Pi workstreams have been developed through separate lab exercises; their integration must not be assumed to be complete.
+## 1. Architecture overview
 
-## Example addressing
+```mermaid
+flowchart TB
+    subgraph HV["Generation 4 — local Hyper-V (current Windows workstream)"]
+        H["Windows host / WinNAT"] --> SW["Internal virtual switch"]
+        SW --> DC["LAB-DC01<br/>AD DS · DNS · time"]
+        SW --> PC["LAB-W11-01<br/>Domain member"]
+        PC -->|"Domain authentication, DNS, pilot GPO"| DC
+        DC -->|"System-state backup"| B["Attached backup VHDX"]
+        H -->|"Powered-off export"| X["Local cold copy"]
+        SW -.->|"Later deployment"| FS["LAB-FS01<br/>SMB / NTFS"]
+    end
 
-| Segment | Example range | Purpose | Status |
-| --- | --- | --- | --- |
-| Management | `192.0.2.0/27` | Administrative access | Reference design only |
-| Servers | `192.0.2.32/27` | Directory and application servers | Reference design only |
-| Clients | `192.0.2.64/26` | Lab workstations | Reference design only |
-| Container services | `192.0.2.128/27` | Linux/container workloads | Reference design only |
-| Lab directory | `ad.astra.example.test` | Illustrative AD DNS namespace | Fictional |
+    subgraph PI["Private services — Pi / home lab (earlier validated checkpoints)"]
+        U["Authorised remote endpoint"] --> T["Tailscale private access"]
+        T --> P["Pi 5 / subnet router"]
+        P --> DNS["AdGuard Home / private DNS"]
+        T --> N["Nginx Proxy Manager / TLS"]
+        N --> C["Docker services"]
+        P --> M["Monitoring / service health"]
+        C --> R["RustDesk registration"]
+        P --> BK["Encrypted Restic backup"]
+    end
 
-The `192.0.2.0/24` range is reserved for documentation and must not be copied into a real routing design. Allocate actual non-overlapping RFC1918 ranges when implementing an isolated network. Do not reuse an existing home or enterprise subnet without checking for conflicts.
+    subgraph AZ["Azure — separate cloud learning workstream"]
+        AZD["Bicep network foundation"] -.->|"Design / deployment validation"| VNET["VNet / subnets / NSGs"]
+        VNET -.->|"Reference placement"| VM["Earlier Windows Server VM<br/>Current state unverified"]
+    end
 
-## Identity and management
+    subgraph HY["Hybrid identity — planned, not deployed"]
+        SYNC["Dedicated identity sync service"]
+        EN["Microsoft Entra ID"]
+        IN["Microsoft Intune"]
+        SYNC -.->|"Scoped synchronisation"| EN
+        EN -.->|"Device identity / policy design"| IN
+    end
+    DC -.->|"Future identity integration"| SYNC
+    PC -.->|"Future enrolment pilot"| IN
+```
 
-A Windows Server lab provides AD DS and DNS services for directory administration exercises. Normal user identities, privileged accounts and service accounts should have separate purposes and permissions. Administrative access is limited to authorised management paths; standard users should not receive domain-wide privileges.
+The Pi, Windows lab and Azure learning environment have separate operational boundaries. Earlier VirtualBox builds are recorded as historical exercises, not an active part of the Hyper-V topology. The cloud diagram is a reference design, not evidence of a provisioned VNet or live VM. The PC in the local domain diagram is not asserted to be the same Windows endpoint recorded in earlier RustDesk and PKI exercises.
 
-The cloud VM is part of a personal Azure lab. An eventual connection to Microsoft Entra ID is a separate, planned workstream requiring verified DNS, identity scope, synchronisation prerequisites, licensing and rollback considerations. No completed hybrid synchronisation is asserted here.
+| Workstream | Observed state | Remaining boundary |
+| --- | --- | --- |
+| Generation 4 Hyper-V | DC and domain workstation validated at 19 December checkpoint | Scoped delegation and recovery gates incomplete |
+| Raspberry Pi | Private DNS, TLS, remote access, containers and selected mTLS tests recorded previously | Current uptime and every service path not verified |
+| Azure | Separate historical VM and Bicep learning repository | Current cloud resource inventory, topology and repeatability need verification |
+| Hybrid identity and Intune | Proposed baseline | No verified sync, enrolment or Conditional Access evaluation |
 
-## Linux and container services
+## 2. Local Windows foundation
 
-The Raspberry Pi workstream includes Docker, Portainer, Tailscale, Uptime Kuma and a self-hosted RustDesk OSS server. Tailscale is installed on the Pi host, providing a private remote-access path and an approved subnet route to the home LAN. A MacBook Neo and iPhone have also been configured as Tailscale endpoints on the Astra tailnet. The iPhone has been used to validate remote access to the private service portal over cellular data. Private DNS uses Tailscale Split DNS with AdGuard Home, while Nginx Proxy Manager provides trusted HTTPS using the Astra Root CA.
+### Logical addressing (documentation-only)
 
-RustDesk adds a separate remote endpoint-control layer. The Windows workstation has successfully registered with the Astra RustDesk server and reached the Ready state over Tailscale. A complete MacBook-to-Windows remote-control session from an external network has not yet been claimed. Service-specific access remains independently scoped and should not be inferred for services that have not been tested.
+The Hyper-V lab uses an isolated internal switch, a host gateway and WinNAT; static guest addressing is used because DHCP is not provided on this switch. The values below are examples representing the topology, not deployable IP assignments.
 
-Container management interfaces should remain accessible only through appropriately restricted management networks or private access controls. Publishing a port is not the same as authorising access; both host/network filtering and application authentication must be considered.
+| Component | Fictional reference | Role |
+| --- | --- | --- |
+| Lab subnet | 192.0.2.0/24 | Internal virtual network |
+| Host gateway | 192.0.2.1 | WinNAT gateway |
+| LAB-DC01 | 192.0.2.10 | AD DS, DNS, GC, PDC time and FSMO roles |
+| LAB-W11-01 | 192.0.2.100 | Windows 11 pilot domain member; AD DNS |
+| Directory DNS namespace | ad.astra.example.test | Fictional AD forest/domain |
+| LAB-FS01 | Not allocated | Future domain-member file server |
 
-## Internal PKI and device trust
+The 192.0.2.0/24 range is reserved for examples; allocate non-overlapping private ranges for an actual lab. NAT is not a substitute for firewall or identity controls. No inbound publication or VPN into the Generation 4 lab has been validated.
 
-Astra now uses a two-tier internal PKI for the private lab: an offline/tightly protected **Astra Root CA** signs an **Astra Internal Issuing CA**, which in turn issues service and client certificates. The existing private wildcard service certificate continues to provide server-side TLS for the internal service namespace, while device certificates can be issued separately for TLS client authentication.
+### Identity and policy
 
-A first Windows test workstation has been issued a client certificate with the `TLS Web Client Authentication` extended key usage. Nginx Proxy Manager was configured with a CA trust bundle for client-certificate validation, and a dedicated private test proxy was used to validate mutual TLS (mTLS). The positive test succeeded when the browser presented the Astra-issued client certificate; a request made without a client certificate was rejected with HTTP 400 before the backend application was reached.
+The single-DC forest was promoted and DNS, site topology and targeted health checks validated. The custom Accounts, Devices, Servers, Groups and Administration OUs form part of the 44-OU enterprise design; the default Domain Controllers OU is retained and protected. 27 synthetic identities, 15 custom security groups and scoped ACEs were provisioned. Finance and HR group nesting follows the intended account → global group → domain-local group → resource permission model; SMB/NTFS permissions have not yet been assigned or tested.
 
-Phase 2 extended the same trust model to a macOS administrator endpoint. The MacBook uses the Astra Root CA as its system trust anchor and a separate device certificate, issued by the Astra Internal Issuing CA, for client authentication. Positive browser access and a negative no-client-certificate test were both validated.
+The Windows 11 client joined Devices / Pilot Devices, and its secure channel passed. The user-session GPO is linked to Testing and Development / Test Users, not the client OU. Positive user-policy results and password-required resume were observed; the Operations control identity did not receive that pilot GPO. Both temporary test identities were disabled afterwards. This is not proof of effective Service Desk delegated password reset/unlock or revocation.
 
-Portainer is the first production-like Astra administration endpoint now protected by selective mTLS through Nginx Proxy Manager. The protected hostname requires an Astra-issued client certificate before Portainer authentication is reached, while the direct Portainer management port is intentionally retained as a recovery path that bypasses the reverse proxy.
+The PDC uses an external time source at successful checkpoints; automatic startup recovery has failed repeatedly and manual rediscovery has recovered synchronization. Client time hierarchy testing and resilient time configuration remain follow-up.
 
-This establishes **PKI & Device Trust Phase 2A**. mTLS remains selective rather than universal. Future rollout should continue device-by-device and service-by-service, with recovery access designed before additional critical administration endpoints are protected.
+Detailed evidence: [Hyper-V foundation](windows-server/gen4-hyperv-architecture.md), [directory implementation](windows-server/gen4-directory-implementation.md), [OU design](windows-server/gen4-directory-design.md), [RBAC](windows-server/gen4-rbac-implementation.md), [CR-015](windows-server/gen4-client-policy-implementation.md), [NTP incident](windows-server/incidents/ASTRA-INC-006.md).
 
-DNS filtering and backup services are separate workstreams. The existence of a blocklist or backup snapshot does not establish that DNS filtering is active for every device or that full disaster recovery has been tested.
+### Recovery boundary
 
-## Trust boundaries
+The live DC OS VHDX and backup VHDX are on separate physical storage devices attached to the same host. The pre-join cold export and backup VHDX share internal host storage. Neither provides independent off-host protection. The 19 December retry created a successful system-state catalogue entry; the prior partial version remains documented. The latest valid backup predates domain join. Test-VHD proves virtual disk container validity, not a working restore.
+
+See [system-state backup](windows-server/gen4-system-state-backup.md), [cold export](windows-server/gen4-recovery-baseline.md) and [INC-008](windows-server/incidents/ASTRA-INC-008.md).
+
+## 3. Azure and future hybrid connectivity
+
+The [Azure VM runbook](windows-server/azure-vm-deployment.md) documents a historical personal IaaS exercise. It is not an extension of the local domain and its current deployment state, VM sizing, NSG rules and backup state are unknown.
+
+The [Bicep foundation](../infra/bicep/README.md) develops parameterised VNet, subnet and network security group deployment skills. Azure administration is the next cloud study focus: management scope, RBAC, network topology, monitoring, storage, backup, cost controls and teardown. Validate deployments in an isolated resource-group scope before relying on them.
+
+Proposed later design:
+
+- Non-overlapping network segments and explicitly authorised private connectivity.
+- Hub-and-spoke routing, private endpoints and DNS resolution as bounded networking experiments.
+- A dedicated identity synchronisation service with a limited pilot OU/group scope, least privilege and rollback.
+- A separately planned Intune/Entra enrolment, compliance and Conditional Access pilot.
+- No broad synchronisation or unrestricted public administration; evaluate licensing, prerequisites and cost before deployment.
+
+See the [Intune baseline](intune/README.md) and [roadmap](roadmap.md). The [AWS EC2 Nextcloud ADR](engineering-journal/decisions/ADR-003-evaluate-aws-ec2-private-nextcloud.md) is a separate proposed feasibility study, not an active AWS deployment.
+
+## 4. Private services, access and certificate trust
+
+The Pi workstream includes Docker, Portainer, Tailscale, AdGuard Home, Nginx Proxy Manager, Uptime Kuma, monitoring and a self-hosted RustDesk OSS server. Tailscale is installed on the Pi host and an approved subnet route was recorded. A cellular iPhone successfully accessed the private service portal in September. Split DNS through AdGuard Home and HTTPS through NPM were validated on that path. RustDesk Windows client registration was observed; a complete off-site remote-control session was not established.
+
+### Two-tier PKI
 
 ```mermaid
 flowchart LR
-    U[Administrator] -->|Authenticated private access| M[Management boundary]
-    N[MacBook Neo / Tailscale endpoint] -->|Private tailnet access| M
-    M --> W[Windows lab]
-    M --> P[Pi management]
-    W --> I[Lab directory identities]
-    P --> C[Container workloads]
-    C --> D[DNS and monitoring services]
-    P --> RDE[RustDesk hbbs / hbbr]
-    RDE -. Remote endpoint control; Windows registration validated .-> W
-    P --> R[Backup storage]
-    W -. Future hybrid identity design .-> E[Entra ID]
-    M -. Future routed segmentation .-> V[Lab VLANs]
+    ROOT["Astra Root CA<br/>Protected signing key"] --> ISS["Internal issuing CA"]
+    ISS --> DEV["Unique device client certificate"]
+    ISS --> SVC["Service certificate"]
+    DEV -->|"Client authentication"| NPM["Nginx Proxy Manager<br/>Selective mTLS"]
+    SVC -->|"Server authentication"| NPM
+    NPM --> PORT["Portainer<br/>Application authentication"]
+    ADMIN["Authorised administrator"] -->|"Separate recovery path"| PORT
 ```
 
-The intended control model is least privilege, separate administrative identities, management-plane restrictions, encryption for remote access, and explicit authorisation before enabling network exposure. Segmentation is a planned learning outcome, not a claim that an existing home router or switch currently enforces these boundaries.
+The protected Portainer hostname requires an Astra-issued client certificate before application authentication. Earlier Windows and macOS positive/no-certificate negative tests passed, including the no-client-certificate HTTP 400 response. The direct management path was retained for recovery; it bypasses the proxy and must be restricted independently. Selective mTLS is not universal application authorisation or a claim of current endpoint posture.
 
-## Dependencies and failure domains
+See [remote access](remote-access.md), [PKI ADR](engineering-journal/decisions/ADR-002-two-tier-pki-selective-mtls.md) and [Portainer upgrade / mTLS validation](engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md).
 
-- Directory services depend on reliable DNS, time synchronisation and suitable connectivity.
-- A cloud-based directory service may be unavailable to local clients during an internet or VPN outage; clients and services must be designed with that dependency in mind.
-- Container services depend on host storage, networking, Docker and their individual application data.
-- DNS filtering can disrupt normal browsing if upstream DNS or blocklist policy is misconfigured.
-- Monitoring must not be mistaken for a backup, and a backup must not be mistaken for a tested recovery plan.
+## 5. Trust boundaries and failure domains
 
-## Planned validation
+| Boundary / dependency | Design principle | Evidence or limitation |
+| --- | --- | --- |
+| Directory management | Separate user and privileged roles; narrow task permissions | OU ACE inspection passed; effective delegated access tests pending |
+| Windows lab network | Internal switch, static addressing, NAT and explicit management paths | Tested gateway, DNS and member secure channel; no cross-lab route asserted |
+| Private Pi access | Tailnet authorisation, DNS and TLS; restrict host management ports | Tested selected service path; each new service needs its own test |
+| PKI and proxy | Protect issuing/root keys; authenticate clients selectively | Recorded trust tests; retain restricted recovery path |
+| Cloud management | Scoped identity, network controls, cost/teardown checks | Reference architecture; current resource state unverified |
+| Storage and recovery | Independent copies and isolated restore | Same-host DC backup/export; selected Pi test-file restore recorded |
+| Observability | Availability, latency, logs and alert testing | Monitoring exists in historical records; no assumption of universal alert coverage |
 
-Record the actual topology in a private inventory. Test DNS and directory resolution, management access, GPO application, service-account permissions, container health, monitoring alerts and backup restoration as independent exercises. Recreate public diagrams using role-based hostnames and documentation-only addressing rather than publishing a screenshot of the real infrastructure.
+A DC/DNS outage affects discovery and authentication; a home power or ISP outage can affect Pi private access; a proxy or certificate failure may block protected entry points; a common host or storage failure can affect both live and backup data. Monitoring is not backup, and a successful backup is not proof of restoration.
+
+## 6. Next validation gates
+
+1. Complete CR-014 effective delegated reset/unlock, out-of-scope denial and revocation tests.
+2. Refresh the recovery baseline after the join; preserve independent copies and plan isolated restore testing.
+3. Investigate automatic time-source recovery and review outstanding AD health warnings.
+4. Test file services and SMB/NTFS permissions in their own scoped change.
+5. Continue AZ-104 practice with bounded deployments; design later network and identity integration independently.
+
+The architecture is intentionally dated. Revisit it when an actual interface, trust relationship or validation result changes. Keep private inventories and raw logs outside this public portfolio; use [safe publishing rules](../SECURITY.md) and the [Windows evidence register](windows-server/validation-and-recovery.md).

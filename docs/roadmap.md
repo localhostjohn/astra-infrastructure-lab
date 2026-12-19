@@ -1,4 +1,27 @@
-# Astra Infrastructure Lab Roadmap
+# ASTRA | Professional Engineering Roadmap
+
+**Direction:** Azure as the primary cloud learning platform, networking as the technical specialism, security as a differentiator and architecture as the long-term ambition.
+
+## Current priority — 19 December 2026
+
+Consolidate the Generation 4 identity foundation rather than expanding the estate. The Hyper-V domain controller, OU/role provisioning, Windows 11 join and user GPO pilot are documented. Effective CR-014 delegated access and revocation, post-join system-state backup, independent copies, restore testing and durable time recovery remain outstanding. The latest successful backup predates CR-015; the earlier partial backup failure is retained in the incident record. See [current acceptance](windows-server/README.md).
+
+Complete the scoped tests and documentation, then focus on AZ-104 preparation. File services, second DC, VPN expansion, Entra/Intune integration and clustering remain separately gated work.
+
+## Career-aligned milestones (proposed)
+
+| Period | Focus | Acceptance evidence |
+| --- | --- | --- |
+| December 2026–early 2027 | Complete Generation 4 identity/recovery gates; prepare AZ-104 (January target, not booked) | Effective delegation matrix, recovery evidence, bounded Azure administration exercises |
+| 2027 | Azure administration and AZ-700 networking | Bicep deployment/teardown, governance, compute/storage, monitoring and isolated routing/private connectivity |
+| 2028–2029 | Architecture and automation, AZ-305 when experience supports it | Design alternatives, cost/resilience analysis, repeatability and recovery |
+| 2029–2031 | Mature secure hybrid infrastructure portfolio | Tested designs, operational runbooks, technical assurance and periodic review |
+
+Dates are flexible learning targets, not guaranteed exam passes, promotions or deployments. Avoid persistent paid cloud resources unless cost and teardown are understood. Keep workstreams separate unless integration is explicitly designed and tested.
+
+## Existing technical workstream backlog
+
+The earlier operational roadmap and dated checkpoints below are preserved as historical planning/evidence. Their NOW/NEXT labels reflect the earlier sequencing; the current priority above supersedes them. Historical claims remain confined to their recorded tests.
 
 Astra is a hybrid infrastructure engineering lab used to design, automate, secure, monitor, troubleshoot and document Windows, Linux, networking and Azure infrastructure.
 
@@ -17,7 +40,7 @@ All significant Astra work should move through the same lifecycle:
 
 A workstream is not complete simply because a service is installed.
 
-## NOW — Consolidate the Astra Pi platform
+## Earlier NOW — Consolidate the Astra Pi platform
 
 ### 1. Establish and maintain a known-good baseline
 
@@ -95,7 +118,7 @@ Record useful failures as engineering evidence rather than hiding them.
 
 **Evidence:** incident/experiment records, diagnosis, root cause, recovery steps and lessons learned.
 
-## NEXT — Azure, Windows and automation
+## Earlier NEXT — Azure, Windows and automation
 
 ### 9. Continue Azure Infrastructure as Code with Bicep
 
