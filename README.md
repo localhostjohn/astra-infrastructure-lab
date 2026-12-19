@@ -1,98 +1,99 @@
-# ASTRA | Enterprise Infrastructure Engineering Portfolio
+# ASTRA | Infrastructure Engineering Portfolio
 
-**Microsoft Azure · Enterprise Networking · Secure Hybrid Infrastructure**
+**Azure infrastructure · Enterprise networking · Secure hybrid infrastructure**
 
-> ASTRA is no longer just a homelab. It's my long-term professional engineering portfolio.
+ASTRA is my independent engineering lab and professional portfolio. I use it to design, implement, troubleshoot and validate enterprise-style infrastructure, with Microsoft Azure as my primary cloud learning platform and networking as my technical specialism.
 
-I'm John Weekes, developing my career in infrastructure engineering through a Network Engineer degree apprenticeship, professional certifications and practical engineering. ASTRA is my independent, evolving environment for designing, implementing, operating and improving enterprise-style infrastructure.
-
-My primary platform is Microsoft Azure, my technical specialism is networking, and my long-term ambition is Cloud & Network Infrastructure Architecture.
+I'm John Weekes, an IT professional developing my infrastructure engineering skills through a Network Engineer degree apprenticeship, technical certifications and practical lab work. ASTRA is a personal environment, not an employer system or a production-ready deployment package.
 
 ## Start here
 
-| Explore | Description |
+| Explore | What you'll find |
 | --- | --- |
-| [Professional roadmap](docs/roadmap.md) | Development priorities and engineering milestones |
-| [Reference architecture](docs/architecture.md) | System design and trust boundaries |
-| [Windows Server and virtualisation](docs/windows-server/README.md) | AD DS, DNS, Group Policy and lab deployment |
-| [Azure infrastructure as code](infra/bicep/README.md) | Parameterised network foundation and deployment validation |
-| [Engineering journal](docs/engineering-journal/README.md) | Decisions, experiments and reflections |
-| [Evidence register](evidence/README.md) | Practical results and outstanding validation |
-| [Security policy](SECURITY.md) | Safe publication and responsible lab operation |
+| [Reference architecture](docs/architecture.md) | Hyper-V, Azure, private networking, Linux services and planned hybrid identity |
+| [Current Windows foundation](docs/windows-server/README.md) | AD DS, DNS, Hyper-V, Group Policy, change records and incidents |
+| [Azure infrastructure as code](infra/bicep/README.md) | Parameterised Bicep network foundation and deployment guidance |
+| [Network troubleshooting toolkit](tools/network-triage/README.md) | Reusable PowerShell network diagnostics and test evidence |
+| [Engineering journal](docs/engineering-journal/README.md) | Architecture decisions, experiments and operational lessons |
+| [Roadmap](docs/roadmap.md) | Current priorities, validation gates and future development |
 
-## Engineering portfolio
+## Latest engineering milestone — 19 December 2026
 
-| Workstream | Recorded evidence or design | Next validation |
+**Generation 4: Windows Server, Active Directory and a managed pilot workstation.** A fresh Hyper-V build replaced the earlier VirtualBox directory workstream. The following results are recorded at their dated lab checkpoints.
+
+| Capability | Evidence-based result |
+| --- | --- |
+| [AD DS and DNS](docs/windows-server/gen4-directory-implementation.md) | Forest, FSMO ownership, forward and reverse DNS, AD sites and targeted DC health checks validated |
+| [Enterprise OU design — CR-013](docs/windows-server/gen4-ou-implementation.md) | 44 custom OUs; 45 total protected; repeat child-OU provisioning created none |
+| [RBAC — CR-014](docs/windows-server/gen4-rbac-implementation.md) | 27 synthetic identities, 15 custom security groups, departmental/resource nesting and scoped delegation ACEs verified structurally; effective delegation tests pending |
+| [Client and Group Policy — CR-015](docs/windows-server/gen4-client-policy-implementation.md) | Windows 11 domain join, secure channel, OU placement, positive/negative user-policy tests and disabled test-account cleanup passed |
+| [System-state recovery](docs/windows-server/gen4-system-state-backup.md) | Successful controlled backup retry after a partial failure; three catalogue versions list System State; pre-join recovery point, no restore proven |
+
+**Outstanding:** effective delegated reset/unlock, out-of-scope denial and revocation; post-join backup baseline; automatic time recovery; independent backup copies and isolated restore testing. No file-share permission acceptance, hybrid identity deployment or production readiness is claimed.
+
+## Engineering workstreams
+
+| Workstream | Recorded evidence or design | Status / next gate |
 | --- | --- | --- |
-| Windows Server and identity | [6 December 2026 checkpoint](docs/windows-server/README.md): DC promotion, domain and forward DNS checks, Connectivity/Advertising tests, SYSVOL/NETLOGON, OUs and test groups | Assess backups and current VM state; validate LDAP SRV, client join and SMB permissions |
-| Azure infrastructure | [Azure VM lab](docs/windows-server/azure-vm-deployment.md) and [Bicep network foundation](infra/bicep/README.md) | Confirm current resources, repeatability, teardown and cost controls |
-| Networking | [Private access and DNS](docs/remote-access.md), Tailscale routing, [travel router](raspberry-pi/travel-router/README.md), [network triage](tools/network-triage/README.md) | Hybrid Azure connectivity and controlled fault tests |
-| Security | [Two-tier PKI decision](docs/engineering-journal/decisions/ADR-002-two-tier-pki-selective-mtls.md) and recorded [selective mTLS tests](docs/engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md) | Maintain recovery paths and revalidate controls |
-| Endpoint and identity | [Intune and Conditional Access baseline](docs/intune/README.md) | Design only; deployment and hybrid identity validation pending |
-| Automation | [AD inventory script](scripts/README.md), [Bicep](infra/bicep/README.md), [documentation tooling](tools/astra-docs/README.md), [Discord bootstrapper](tools/discord-server-bootstrapper/README.md) | Live-lab checks and repeatable deployment |
-| Operations | [Linux and containers](docs/operations.md), [Pi operations](docs/raspberry-pi-operations.md), [print monitoring](docs/print-server/README.md) | Alert routing and bounded outage recovery |
-| Resilience | [Restic backup and test-file restore](evidence/2026-09-09-raspberry-pi-backup-recovery.md) | Repository integrity and application recovery |
+| Windows infrastructure | [Generation 4 Hyper-V](docs/windows-server/gen4-hyperv-architecture.md), AD DS, DNS, domain workstation | Pilot validated; complete delegation and recovery acceptance |
+| Azure | [Earlier VM exercise](docs/windows-server/azure-vm-deployment.md), [Bicep network foundation](infra/bicep/README.md) | Historical VM state unverified; continue bounded Azure practice |
+| Enterprise networking | [Private remote access](docs/remote-access.md), [travel router](raspberry-pi/travel-router/README.md), [network diagnostics](tools/network-triage/README.md) | Private-access path validated at checkpoint; routed hybrid connectivity and segmentation are planned |
+| Identity and security | [Two-tier PKI](docs/engineering-journal/decisions/ADR-002-two-tier-pki-selective-mtls.md), [selective mTLS](docs/engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md) | Specific certificate trust and Portainer protection tests recorded |
+| Endpoint management | [Intune and Conditional Access baseline](docs/intune/README.md) | Design and staged validation plan; no completed hybrid enrolment or sync claimed |
+| Automation | [PowerShell](scripts/README.md), [Bicep](infra/bicep/README.md), [network triage](tools/network-triage/README.md), [documentation utilities](tools/astra-docs/README.md) | Reviewed examples and mocked tests; live execution and repeatability tracked separately |
+| Linux operations | [Pi services and Docker operations](docs/operations.md) | Private service access and historical operations evidence; alerting and application recovery need validation |
+| Backup and resilience | [Restic test-file recovery](evidence/2026-09-09-raspberry-pi-backup-recovery.md), [DC backup record](docs/windows-server/gen4-system-state-backup.md) | Selected file restore verified historically; DC restoration and independent copies outstanding |
 
-Recorded historical results are not proof that services are currently running. Planned architectures are not deployed environments. All results are scoped to the specific test performed.
+Historical results establish what was observed when tested, not that each system is currently running. Proposed architecture is not deployment evidence.
 
-## Certification-aligned development
+## Selected engineering evidence
 
-| Stage | Qualification | Practical ASTRA focus |
-| --- | --- | --- |
-| Foundation | AZ-900 — completed | Cloud concepts and governance |
-| Administration | AZ-104 — in preparation | Azure compute, storage, RBAC, networking, monitoring, backup and Bicep |
-| Networking | AZ-700 — planned | Hub-and-spoke, routing, VPN, private endpoints, DNS and network security |
-| Architecture | AZ-305 — planned | Design trade-offs, resilience, governance, cost and architecture decisions |
+| Evidence | Why it matters |
+| --- | --- |
+| [CR-015 — Client join and user-policy acceptance](docs/windows-server/gen4-client-policy-implementation.md) | Positive and negative scope testing; verifies behaviour, not just configuration |
+| [INC-008 — Partial system-state backup failure](docs/windows-server/incidents/ASTRA-INC-008.md) | Investigation, contradictory catalogue/summary evidence and controlled successful retry, with root cause unconfirmed |
+| [INC-007 — Delegation script error](docs/windows-server/incidents/ASTRA-INC-007.md) | Diagnosis, corrected implementation and scoped ACL verification |
+| [Network triage test evidence](evidence/2026-10-02-network-triage-tests.md) | Repeatable, read-only diagnostic automation and documented test boundaries |
+| [PKI and Portainer upgrade validation](docs/engineering-journal/experiments/EXP-002-validate-portainer-selective-mtls.md) | Certificate-based access control, negative testing and recovery-path preservation |
+| [AD inventory mocked Pester tests](evidence/2026-09-08-ad-inventory-unit-tests.md) | Unit-test evidence; separate from live AD script acceptance |
+| [Restic backup and selected-file restoration](evidence/2026-09-09-raspberry-pi-backup-recovery.md) | Recovery verified for an isolated test file; not complete application recovery |
 
-The certification roadmap guides practical work; it does not imply that certifications have been awarded or all lab competencies validated.
+See the [validation standard](docs/validation.md), [Windows acceptance register](docs/windows-server/validation-and-recovery.md) and [evidence index](evidence/README.md) for detailed status.
 
-## Engineering lifecycle
+## Professional development roadmap
 
-**Design → Implement → Validate → Operate → Improve → Document**
+| Stage | Learning focus |
+| --- | --- |
+| Current | Complete the scoped AD delegation/recovery checks and prioritise AZ-104 preparation |
+| Next | Azure administration practice: compute, networking, identity, storage, governance, monitoring, backup and Bicep |
+| Later | AZ-700 networking, private connectivity, routing and network security |
+| Long term | Architecture and automation; AZ-305 as experience develops |
 
-Each significant change should record the problem, requirements, constraints, options, decision, implementation, validation, rollback or recovery and lessons learned. See the [engineering journal](docs/engineering-journal/README.md) and [validation standard](docs/validation.md).
-
-## Selected evidence
-
-- [AD inventory: six local mocked Pester tests](evidence/2026-09-08-ad-inventory-unit-tests.md). Live execution and CI success are not established by these tests.
-- [Encrypted backup and isolated test-file recovery](evidence/2026-09-09-raspberry-pi-backup-recovery.md). Not proof of complete application recovery.
-- [Configuration-driven Discord bootstrapper](evidence/2026-09-09-discord-server-bootstrapper.md).
-- [Network triage test evidence](evidence/2026-10-02-network-triage-tests.md).
-- [PKI device trust engineering entry](docs/engineering-journal/entries/2026-10-03-astra-pki-device-trust-phase-1.md).
-- [Windows Server checkpoint](docs/windows-server/README.md), 6 December 2026.
-
-Earlier portfolio overview and detailed milestones are preserved in the [historical portfolio baseline](docs/portfolio-history-2026.md).
+AZ-900 is completed; AZ-104 is in preparation. AZ-700 and AZ-305 are future goals, not earned certifications. Dates and infrastructure expansion are conditional on acceptance, capacity and cost.
 
 ## Repository guide
 
-| Path | Purpose |
+| Directory | Purpose |
 | --- | --- |
-| `docs/` | Architecture, workstream documentation, runbooks and engineering journal |
-| `infra/bicep/` | Azure infrastructure as code |
-| `scripts/` and `tests/` | Reusable scripts and automated tests |
-| `tools/` | Engineering utilities |
-| `raspberry-pi/` | Pi-specific operational projects |
-| `evidence/` | Dated validation records and evidence templates |
-| `examples/` | Sanitised examples |
-| `.github/workflows/` | Repository automation |
+| [docs/](docs/) | Architecture, runbooks, security, roadmap and engineering journal |
+| [docs/windows-server/](docs/windows-server/) | Generation 4 and separate historical VirtualBox/Azure evidence |
+| [infra/bicep/](infra/bicep/README.md) | Azure infrastructure as code |
+| [scripts/](scripts/README.md) and [tests/](tests/) | PowerShell and other reusable scripts, with tests |
+| [tools/](tools/) | Diagnostic and engineering utilities |
+| [raspberry-pi/](raspberry-pi/) | Pi-specific projects and operational notes |
+| [evidence/](evidence/README.md) | Dated test records and evidence templates |
+| [examples/](examples/README.md) | Sanitised examples |
 
-## Current priority — December 2026
+The [historical portfolio baseline](docs/portfolio-history-2026.md) preserves the earlier overview.
 
-1. Recover and assess the existing VirtualBox lab backups.
-2. Establish the actual Windows Server baseline and complete client, DNS and file-access validation.
-3. Progress AZ-104 practical work using bounded Azure deployments with cost and teardown controls.
-4. Build towards AZ-700 after the administration foundation is established.
+## Engineering method and publication
 
-Existing Linux, monitoring, remote-access and security workstreams remain part of the portfolio; expansion is driven by engineering value, not the number of services installed.
+Design → implement → validate → operate → improve → document.
 
-## Safety and independence
+Each significant change records the requirements, design decision, implementation, test result, rollback or recovery plan, and lessons learned. This repository deliberately distinguishes **configured**, **validated at checkpoint**, **historical**, and **planned** work.
 
-ASTRA is a personal learning environment, not an employer deployment or production-ready package. All published examples must be sanitised. Never publish employer configurations, credentials, private keys, live network identifiers or confidential data. Keep personal lab evidence separate from workplace evidence. See [SECURITY.md](SECURITY.md).
+All public examples use sanitised identifiers. No employer infrastructure, credentials, private keys, live AD exports or backup archives belong in this repository. See [SECURITY.md](SECURITY.md). Work only in environments you own or are authorised to test.
 
-Related projects: [AZ-104 Sprint](https://github.com/localhostjohn/az-104-sprint), [Entra Dynamic Group Rule Builder](https://github.com/localhostjohn/Entra-Dynamic-Group-Rule-Builder), [Astra DNS Blocklist](https://github.com/localhostjohn/astra-blocklist), [Ethical Hacking Command Reference](https://github.com/localhostjohn/ethical-hacking-command-reference).
+Related projects: [AZ-104 Sprint](https://github.com/localhostjohn/az-104-sprint) · [Entra Dynamic Group Rule Builder](https://github.com/localhostjohn/Entra-Dynamic-Group-Rule-Builder) · [Astra DNS Blocklist](https://github.com/localhostjohn/astra-blocklist) · [Ethical Hacking Command Reference](https://github.com/localhostjohn/ethical-hacking-command-reference).
 
----
-
-**One continuous infrastructure project. One documented portfolio. One clear career specialism.**
-
-Maintained by John Weekes. Independent personal portfolio; not affiliated with or endorsed by the vendors referenced.
+Maintained by John Weekes. Independent personal portfolio; no employer or vendor endorsement implied.
