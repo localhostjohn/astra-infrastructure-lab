@@ -1,12 +1,12 @@
 # Active Directory Domain Services and DNS
 
-**Status:** Historical configuration exercises recorded; fresh validation outstanding.
+**Status:** Local controller checks recorded on 6 December 2026. Earlier Azure exercises are listed separately.
 
 ## Recorded work
 
 Existing Astra notes describe a Windows Server VM in a personal Azure environment, an OU design separating ordinary users from administrative and service identities, role-based security groups, delegated administration, removable-storage and shared-drive GPO exercises, and a dedicated service account used by a scheduled task.
 
-The owner also reports a VirtualBox AD DS lab. Its actual domain configuration, DNS settings and relationship to the Azure environment must be established rather than assumed.
+See the [local VirtualBox checkpoint](README.md) for the observed OU, test users and groups.
 
 The [existing AD overview](../active-directory.md) remains the authoritative record of those historical exercises.
 
@@ -54,7 +54,10 @@ dcdiag /test:dns
 
 | Test | Expected behaviour | Actual result |
 | --- | --- | --- |
-| AD domain discovery | Authorised query returns expected lab domain | Not captured |
+| AD domain discovery | Authorised query returns expected lab domain | Passed locally on 6 December 2026 (`Get-ADDomain`) |
+| Forward DNS | Lookup returns the intended controller hostname | Passed locally on 6 December 2026 |
+| Controller advertising | Connectivity and Advertising diagnostics pass | Both passed locally on 6 December 2026 |
+| Directory shares | SYSVOL and NETLOGON appear separately | Both observed locally on 6 December 2026 |
 | Controller discovery | Expected DCs returned | Not captured |
 | DNS SRV lookup | Expected AD locator records resolve | Not captured |
 | AD service state | Expected services healthy | Not captured |

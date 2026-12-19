@@ -4,6 +4,10 @@ Astra is a hybrid infrastructure engineering lab used to design, automate, secur
 
 The current priority is **consolidation rather than expansion**. New services should only be added when they provide a capability the existing platform genuinely lacks and the additional operational complexity is justified.
 
+## Local Windows Server follow-up
+
+Start from the [6 December VirtualBox checkpoint](windows-server/README.md). Confirm the powered-off file-server VM’s network attachment and OS installation status. The LDAP SRV lookup, a separate machine joining the domain, and effective SMB/NTFS read and modify tests are pending.
+
 ## Engineering principle
 
 All significant Astra work should move through the same lifecycle:

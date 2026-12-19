@@ -1,6 +1,6 @@
 # Windows Server, AD DS and Virtualisation — Validation & Recovery
 
-**Status:** Documentation/test plan prepared on 2026-11-16. **No new live test executed as part of this documentation update.**
+The [6 December VirtualBox checkpoint](README.md) supplies the local results below. Azure inventory and recovery exercises still require separate evidence.
 
 ## Evidence discipline
 
@@ -10,13 +10,14 @@ Every result must record environment (VirtualBox or Azure), date/time and time z
 
 | ID | Environment | Check | Status |
 | --- | --- | --- | --- |
-| WIN-VB-01 | VirtualBox | Host/hypervisor version and VM inventory | Not run |
-| WIN-VB-02 | VirtualBox | Virtual networking and guest isolation | Not run |
-| WIN-VB-03 | VirtualBox | Windows Server roles and services | Not run |
+| WIN-VB-01 | VirtualBox | Host/hypervisor version and VM inventory | Domain controller and powered-off second VM recorded. Host and resource inventory pending. |
+| WIN-VB-02 | VirtualBox | Virtual networking and guest isolation | Controller uses an Internal Network. Second VM attachment and isolation testing pending. |
+| WIN-VB-03 | VirtualBox | Windows Server roles and services | Controller promotion, advertising and both directory shares recorded. Full role inventory pending. |
 | WIN-AZ-01 | Azure | VM inventory, size, state and access path | Not run |
 | WIN-AZ-02 | Azure | VNet DNS, NSG and administrative exposure | Not run |
-| WIN-AD-01 | Each applicable lab | Domain/DC enumeration, DNS SRV and DCDIAG | Not run |
+| WIN-AD-01 | VirtualBox | Domain discovery, forward DNS and controller diagnostics | Domain query, forward lookup, Connectivity and Advertising passed on 6 December. LDAP SRV lookup pending. |
 | WIN-AD-02 | Each applicable lab | Disposable domain-client sign-in | Not run |
+| WIN-FS-01 | VirtualBox | Effective SMB/NTFS access for Reader and Writer | Pending |
 | WIN-GPO-01 | Each applicable lab | Applied restriction + allowed exception | Not run |
 | WIN-SEC-01 | Each applicable lab | Delegated allowed + denied actions | Not run |
 | WIN-SA-01 | Applicable lab | Scheduled task runs under intended identity | Not run |

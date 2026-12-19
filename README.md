@@ -4,6 +4,10 @@ A personal infrastructure engineering lab covering Windows Server, Active Direct
 
 **Status:** Active learning project. This repository is a documentation-first portfolio, not a production deployment package. Some exercises have been completed in the lab, while others are planned or still require validation. The distinction is recorded below.
 
+## Windows Server checkpoint — 6 December 2026
+
+On 6 December 2026, the local VirtualBox Windows Server 2022 domain controller completed promotion. The domain query and forward DNS lookup returned the expected results, Connectivity and Advertising passed, and SYSVOL and NETLOGON appeared as separate shares. A lab OU and separate Reader and Writer test users and groups were created. The file-server VM was created and left powered off. Its network attachment and OS installation remain unconfirmed. The LDAP SRV lookup, a separate machine joining the domain, and effective SMB/NTFS read and modify tests are pending. This exercise used VirtualBox. The Azure VM belongs to earlier work and its current state is unknown. [Windows Server evidence and runbooks](docs/windows-server/README.md)
+
 ## Purpose
 
 The aim is to develop practical infrastructure skills by building services, understanding their dependencies, applying security controls, validating changes and documenting recovery and troubleshooting. The lab provides a controlled environment for learning enterprise-style administration without using employer infrastructure.
@@ -12,11 +16,11 @@ The aim is to develop practical infrastructure skills by building services, unde
 
 | Workstream | Current evidence-based status | Learning focus |
 | --- | --- | --- |
-| Windows Server & AD DS | Lab server deployed; domain administration and delegated-account exercises completed | Identity, DNS, OUs, security groups and permissions |
+| Windows Server & AD DS | Local VirtualBox domain controller checked on 6 December. Delegated administration belongs to earlier exercises. | Identity, DNS, OUs, security groups and permissions |
 | Group Policy | Multiple policies configured; USB restriction/exception and shared-drive exercises undertaken | Policy scope, filtering, testing and rollback |
 | Intune & Conditional Access | Astra baseline policy catalogue documented; implementation and validation still pending | Endpoint management, compliance, strong authentication, staged rollout and evidence |
 | Service accounts | Dedicated account/group and scheduled-task exercise completed and validated | Least privilege and non-interactive logon |
-| Azure | Windows Server VM and supporting cloud networking used for lab administration | Compute, virtual networking, access and cost awareness |
+| Azure | Earlier Windows Server VM and network exercise. Current resource state unverified. | Compute, virtual networking, access and cost awareness |
 | Raspberry Pi | Pi 5, Docker, Portainer, Tailscale subnet routing and private remote access configured; service access validated from an iPhone over cellular; self-hosted RustDesk server deployed and Windows client registration validated | Linux, containers, private networking, remote administration and endpoint control |
 | Private DNS & TLS | AdGuard Home provides DNS; Tailscale Split DNS resolves the private home.arpa namespace; Nginx Proxy Manager serves trusted HTTPS using the Astra Root CA | DNS architecture, certificate trust, private service naming and secure remote access |
 | Monitoring | Prometheus/Grafana monitoring added alongside Uptime Kuma; host dashboard work completed, with alerting and controlled-outage validation still in progress | Metrics, dashboards, availability, alerting and incident response |
@@ -24,13 +28,13 @@ The aim is to develop practical infrastructure skills by building services, unde
 | Discord automation | Astra server structure successfully bootstrapped with a reusable Python/JSON tool; generic version retained under `tools/` | Automation, configuration-as-code concepts, permissions and repeatability |
 | Entra synchronisation | Planned; no completed end-to-end hybrid identity validation claimed | Identity lifecycle and hybrid architecture |
 | VLAN segmentation | Planned; not claimed as implemented on the home network | Routing, switching and trust boundaries |
-| Infrastructure as code | Learning roadmap | Terraform, Bicep and repeatable deployment |
+| Infrastructure as code | [Bicep network foundation](infra/bicep/README.md) in source control. Deployment repeatability remains to be established. | Terraform, Bicep and repeatable deployment |
 
 These are summaries of previous lab exercises, not a claim that the entire environment is currently online or that all components have passed production acceptance testing. Screenshots and test results will be added only after they have been reviewed and sanitised.
 
-## Latest portfolio milestone — September 2026
+## Earlier portfolio milestone — September 2026
 
-Astra's remote-access path is now validated end-to-end. The Raspberry Pi advertises the home LAN as a Tailscale subnet route, the route is approved in the Tailscale admin console, and Tailscale Split DNS sends queries for the private home.arpa namespace to AdGuard Home. Nginx Proxy Manager terminates HTTPS for the private service portal using an Astra-issued wildcard certificate chained to the Astra Root CA. An authorised iPhone successfully loaded the private portal over cellular data with Tailscale enabled.
+The September record covers the tested remote-access path. The Raspberry Pi advertises the home LAN as a Tailscale subnet route, the route is approved in the Tailscale admin console, and Tailscale Split DNS sends queries for the private home.arpa namespace to AdGuard Home. Nginx Proxy Manager terminates HTTPS for the private service portal using an Astra-issued wildcard certificate chained to the Astra Root CA. An authorised iPhone successfully loaded the private portal over cellular data with Tailscale enabled.
 
 The exact private DNS names, home IP addresses, certificate material and device identifiers are intentionally not published in this repository. The public documentation records the architecture and validation outcome without exposing the live environment.
 
@@ -71,7 +75,9 @@ The diagram below is an illustrative portfolio design, not a copy of my actual n
 ```mermaid
 flowchart TB
     A[Administrator workstation] --> B[Private management access]
-    B --> C[Azure lab network]
+    VB[Local VirtualBox host] --> DC[Windows Server 2022 domain controller]
+    VB --> FS[File-server VM powered off at checkpoint]
+    B --> C[Historical Azure lab network]
     B --> D[Home lab network]
     C --> E[Windows Server / AD DS]
     E --> F[Lab users and computers]
