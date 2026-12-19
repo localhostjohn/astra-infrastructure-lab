@@ -28,7 +28,11 @@ The aim is to develop practical infrastructure skills by building services, unde
 
 These are summaries of previous lab exercises, not a claim that the entire environment is currently online or that all components have passed production acceptance testing. Screenshots and test results will be added only after they have been reviewed and sanitised.
 
-## Latest portfolio milestone — September 2026
+## Current Windows infrastructure milestone — 19 December 2026
+
+Generation 4 uses a fresh Hyper-V Windows Server foundation, replacing the earlier VirtualBox build as the active workstream. AD DS forest promotion, FSMO ownership, forward/reverse DNS, external PDC time synchronization and AD site topology were validated at checkpoints; automatic NTP startup recovery remains unproven. CR-013: 44 custom OUs, 45 protected total. [CR-014](docs/windows-server/gen4-rbac-implementation.md): 27 synthetic identities, 15 custom security groups, verified membership nesting and two scoped delegation ACEs; effective delegated access and revocation still pending. [CR-015 client and policy acceptance](docs/windows-server/gen4-client-policy-implementation.md): Windows 11 domain join, secure channel, computer OU placement, positive and negative user-policy tests and disabled test-account cleanup passed. [INC-008](docs/windows-server/incidents/ASTRA-INC-008.md) backup functionality recovered on controlled retry: four catalogue versions, three listing System State; root cause open. A [pre-join cold export](docs/windows-server/gen4-recovery-baseline.md) passed VHDX checks, but independent copies and isolated restore remain unverified. Next: post-join recovery baseline, effective CR-014 delegation and revocation, durable NTP recovery and backup policy; defer file services/hybrid expansion while prioritising AZ-104. No production readiness is claimed.
+
+## Historical portfolio milestone — September 2026
 
 Astra's remote-access path is now validated end-to-end. The Raspberry Pi advertises the home LAN as a Tailscale subnet route, the route is approved in the Tailscale admin console, and Tailscale Split DNS sends queries for the private home.arpa namespace to AdGuard Home. Nginx Proxy Manager terminates HTTPS for the private service portal using an Astra-issued wildcard certificate chained to the Astra Root CA. An authorised iPhone successfully loaded the private portal over cellular data with Tailscale enabled.
 
@@ -197,4 +201,4 @@ Maintained by John Weekes as a personal learning portfolio. The repository is no
 
 ## Windows Server and virtualisation documentation
 
-The [Windows Server & Virtualisation documentation](docs/windows-server/README.md) covers the local VirtualBox and personal Azure IaaS Windows Server lab workstreams, AD DS/DNS, Group Policy, least-privilege delegation and a validation/recovery runbook. Historical exercises are distinguished from current configuration and tests that have not been rerun. These documents are a portfolio evidence framework, **not a claim of production ownership or completed live acceptance testing**.
+The [Windows Server & Virtualisation documentation](docs/windows-server/README.md) covers the current Hyper-V foundation, historical VirtualBox and separate personal Azure IaaS Windows Server lab workstreams, AD DS/DNS, Group Policy, least-privilege delegation and a validation/recovery runbook. Historical exercises are distinguished from current configuration and tests that have not been rerun. These documents are a portfolio evidence framework, **not a claim of production ownership or completed live acceptance testing**.

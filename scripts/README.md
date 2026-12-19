@@ -87,3 +87,23 @@ After validating this baseline, add bounded DNS/SRV checks, an explicit `dcdiag`
 - [Get-ADDomainController](https://learn.microsoft.com/powershell/module/activedirectory/get-addomaincontroller)
 - [Get-ADReplicationFailure](https://learn.microsoft.com/powershell/module/activedirectory/get-adreplicationfailure)
 - [Pester documentation](https://pester.dev/docs/quick-start)
+
+
+## Enterprise OU provisioning (state-changing lab example)
+
+[New-AstraOUStructure.ps1](New-AstraOUStructure.ps1) is separate from the read-only inventory above. It is a public-safe parameterized adaptation of the CR-013 workflow, which created 36 child OUs and skipped all 36 on the second live run. The public adaptation itself has not been independently executed. It requires the eight pre-existing custom roots, local Windows Server 2022 Hyper-V DC, explicit expected host/domain and `-Apply`. Review before use, only in your own isolated authorized lab. It creates protected missing OUs, does not alter existing OUs, and stops on errors without rolling back earlier creates. See [CR-013 evidence](../docs/windows-server/gen4-ou-implementation.md).
+
+## CR-014 local automation catalogue — 18 December 2026
+
+These six scripts were executed in the isolated Hyper-V lab; the original environment-bound copies are held privately and are **not published in this repository**. Public adaptations need parameterization, source review and separate test runs. The filenames below are historical references, not downloadable repository paths.
+
+| Local script | Purpose | Recorded outcome |
+|---|---|---|
+| `New-AstraUsers.ps1` | Synthetic disabled workforce identities | 24 created; disabled verified |
+| `New-AstraSecurityGroups.ps1` | Global role / domain-local resource security groups | 10 Global, 4 DomainLocal |
+| `Set-AstraGroupMembership.ps1` | Explicit departmental assignments | 24 added; group counts matched |
+| `Set-AstraResourceGroupNesting.ps1` | Finance and HR AGDLP group nesting | 2 direct nesting relationships; recursive membership verified |
+| `New-AstraDelegationPilot.ps1` | Dedicated operator, target/control identities and role group | 3 disabled users and 1 Global Security group |
+| `Set-AstraServiceDeskDelegation.ps1` | Object-specific scoped DACL delegation | Corrected ADSI adapter issue; 2 explicit, 2 inherited, 0 control ACEs |
+
+Local scripts use read-only preview, explicit application/confirmation, environment checks and bounded writes; file integrity was checked before selective unblock under RemoteSigned. No blanket policy bypass. Effective access, repeat-run acceptance and public adaptation testing remain open. See [CR-014 evidence and test matrix](../docs/windows-server/gen4-rbac-implementation.md) and [INC-007](../docs/windows-server/incidents/ASTRA-INC-007.md).

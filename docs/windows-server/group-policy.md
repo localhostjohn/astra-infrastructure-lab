@@ -52,3 +52,9 @@ Check OU location, link status, inheritance, security filtering, WMI filters, re
 ## Follow-up
 
 Capture the original requirement, redacted configuration, expected/actual outcomes, screenshots if safe, event IDs, rollback and a dated sign-off in [validation and recovery](validation-and-recovery.md).
+
+## Generation 4 pilot acceptance — 19 December 2026
+
+The pilot user session-security GPO linked to Test Users passed the positive case: user RSoP listed the GPO, registry and managed screen saver UI matched the four settings, and password-required resume was observed. The Operations control user did not receive the GPO in user RSoP and its screen saver UI was not managed by the pilot. Negative registry output and exact idle timing were not captured. Both test identities were disabled afterwards. See [CR-015 client and policy evidence](gen4-client-policy-implementation.md).
+
+This is a user-scoped pilot; historical removable-storage and drive-mapping exercises above have not been retested. No broader device baseline or Intune policy acceptance is claimed.
