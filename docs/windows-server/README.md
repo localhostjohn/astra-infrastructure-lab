@@ -2,7 +2,7 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** 18 December 2026 — Hyper-V forest, DNS, site topology and OU hierarchy verified; RBAC provisioning and structural delegation checks passed. Two earlier system-state backups remain listed; the post-change version is partial and lacks System State. Automatic NTP recovery, effective access, restore testing and security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
+**Evidence state:** 19 December 2026 — Generation 4 Hyper-V forest, DNS, OU hierarchy, role provisioning, structural delegation and a Windows 11 client/user-policy pilot verified. The controlled system-state backup retry succeeded before the domain join; the earlier partial entry remains documented. Effective delegated AD access and revocation, a post-join recovery baseline, automatic NTP startup recovery, independent copies, isolated restoration and wider security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
 
 ## Purpose
 
@@ -39,9 +39,9 @@ The second VM was created and left powered off. The next step is to confirm that
 | [VirtualBox deployment](virtualbox-deployment.md) | Local hypervisor, VM lifecycle, networking and host boundaries | Written; configuration inventory pending |
 | [Azure VM deployment](azure-vm-deployment.md) | Azure IaaS hosting, access, network controls and cost | Written; live configuration pending |
 | [AD DS and DNS](adds-and-dns.md) | Directory architecture, DNS prerequisites, admin tasks and checks | Local domain and forward DNS checks recorded in the checkpoint above; LDAP SRV lookup pending |
-| [Group Policy](group-policy.md) | GPO design, scope, troubleshooting and rollback | Historical exercises recorded; effective-policy evidence pending |
+| [Group Policy](group-policy.md) | GPO design, scope, troubleshooting and rollback | Historical exercises recorded; Generation 4 user pilot passed; wider effective-policy testing pending |
 | [Security and delegation](security-and-delegation.md) | Least privilege, role separation and service-account validation | Historical exercises recorded; test matrix pending |
-| [Validation and recovery](validation-and-recovery.md) | Read-only checks, evidence register, restore exercises and sign-off | Test plan written; execution pending |
+| [Validation and recovery](validation-and-recovery.md) | Read-only checks, evidence register, restore exercises and sign-off | Dated core and client pilot checks recorded; effective delegation and isolated restoration pending |
 
 Also see the existing [Active Directory overview](../active-directory.md), [reference architecture](../architecture.md) and [portfolio evidence checklist](../../evidence/portfolio-evidence-checklist.md).
 
