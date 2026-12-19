@@ -96,4 +96,10 @@ Use only disposable pilot identities and a deliberately scoped test session, wit
 
 For rollback, remove only change-specific membership links/ACEs after reviewing the current state against the saved private DACL; do not blindly replace an entire ACL or delete a populated OU. Recheck affected inheritance and independent administrative access. Post-change system-state backup completed with errors on 18 December; partial third catalogue version lacks System State. Two earlier versions remain listed. [INC-008](incidents/ASTRA-INC-008.md) remains open: preserve earlier recovery points and resolve the incident before further directory changes. No restore test yet.
 
-Next: complete CR-014 effective permissions and revocation testing; then CR-015 staged Group Policy and domain-client acceptance. Resource permissions, service accounts, Intune/Entra synchronization, secondary DC and remote access remain separate gated work.
+Next at the 18 December checkpoint: complete CR-014 effective permissions and revocation testing, then CR-015 staged Group Policy and domain-client acceptance. See the 19 December update below. Resource permissions, service accounts, Intune/Entra synchronization, secondary DC and remote access remain separate gated work.
+
+## 19 December 2026 — Client/policy follow-up
+
+The controlled backup retry succeeded before CR-015, with System State listed in the new catalogue version; a same-host cold export also passed VHDX checks. The backup incident's root cause and restore acceptance remain open. The client and user GPO pilot subsequently passed positive/negative scope tests; LAB-SD-TST01 and LAB-SD-CTRL01 were temporarily enabled for authentication testing and confirmed disabled again. The earlier account counts and memberships are provisioning checkpoint evidence.
+
+**CR-014 acceptance remains outstanding:** the pilot did not test delegated operator password resets, unlocking, out-of-scope administrative denials or revocation; no resource access was tested. Use the existing test matrix for the next session. Refresh the recovery baseline after CR-015 and before further substantial changes. See [CR-015](gen4-client-policy-implementation.md).

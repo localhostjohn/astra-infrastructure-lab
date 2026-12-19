@@ -114,3 +114,21 @@ This new Hyper-V workstream is separate from the earlier VirtualBox/Azure regist
 | Isolated restore; client sign-in; effective GPO/SMB; hybrid identity | Not run | [Directory design](gen4-directory-design.md) |
 
 No additional live tests were run as part of the documentation edit.
+
+## Generation 4 evidence checkpoint — 19 December 2026
+
+| Check | Status | Evidence |
+|---|---|---|
+| Pre-join cold export | Pass for completion and VHDX checks only | [Recovery baseline](gen4-recovery-baseline.md) |
+| Core DC services and targeted DCDiag | Pass | [CR-015](gen4-client-policy-implementation.md) |
+| Automatic external NTP on startup | Failed; manual rediscovery passed | [INC-006](incidents/ASTRA-INC-006.md) |
+| Post-CR-014 backup controlled retry | Pass (CLI and catalogue); root cause open | [INC-008](incidents/ASTRA-INC-008.md) |
+| Windows 11 join, secure channel, OU | Pass | [CR-015](gen4-client-policy-implementation.md) |
+| In-scope user policy and password-required resume | Pass for pilot | [CR-015](gen4-client-policy-implementation.md) |
+| Out-of-scope user policy exclusion | Pass (RSoP and UI; registry not captured) | [CR-015](gen4-client-policy-implementation.md) |
+| Pilot account cleanup | Both disabled | [CR-015](gen4-client-policy-implementation.md) |
+| Effective delegated AD permissions and revocation | Not run | [CR-014](gen4-rbac-implementation.md) |
+| Post-join recovery baseline, independent copy and isolated restore | Outstanding | [Backup](gen4-system-state-backup.md) |
+| SMB permissions, broader GPO baseline, hybrid identity | Not run | [Directory design](gen4-directory-design.md) |
+
+Latest accepted checks are point-in-time lab results. No restore was executed; no additional live tests were run through this documentation edit.

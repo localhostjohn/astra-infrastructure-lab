@@ -222,3 +222,18 @@ See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation
 | File shares / Entra / Intune / VPN / second DC | Deferred pending foundation acceptance |
 
 See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Protect existing recovery points and resolve [INC-008](windows-server/incidents/ASTRA-INC-008.md) before further directory changes. Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.
+
+## Current Generation 4 checkpoint — 19 December 2026
+
+| Workstream | Status |
+|---|---|
+| CR-013 OU baseline and core AD DS/DNS | Accepted at prior checkpoints; targeted DC health retest passed |
+| CR-014 role provisioning and structural delegation | Provisioned; effective permitted/denied access and revocation pending |
+| CR-015 Windows 11 client and pilot user GPO | Accepted for defined pilot; both test identities disabled |
+| INC-008 backup | Successful controlled retry; root cause open |
+| Local cold export | Completed and both disk containers validated; no isolated restoration |
+| INC-006 automatic time recovery | Recurred; manual recovery verified |
+| Recovery after CR-015 | Refresh required; independent copy, schedule/retention and restore test outstanding |
+| File services, Entra/Intune, second DC, clustering | Deferred |
+
+Next session (planned 20 December): review DC health/time and recovery capacity, plan a refreshed recovery baseline, run the CR-014 effective delegation and revocation matrix, disable temporary test identities and record the results. Reassess backup scheduling and independent isolated recovery. Prioritise January AZ-104 study before major infrastructure expansion; file services will be the next separately scoped deployment. See [CR-015](windows-server/gen4-client-policy-implementation.md).

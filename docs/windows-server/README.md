@@ -104,7 +104,7 @@ At this checkpoint AD deployment was still planned.
 
 Core checks passed with recorded exceptions. The historical DFSREvent failure needs retest; backup restoration and independent copies remain unverified. No current client join, delegated access, GPO or hybrid identity acceptance is claimed.
 
-## Current Generation 4 checkpoint — 18 December 2026
+## Generation 4 checkpoint — 18 December 2026
 
 - [CR-014 RBAC and scoped administration](gen4-rbac-implementation.md) — 27 synthetic disabled users, 15 security groups, 25 direct assignments, two group nesting relationships and two scoped delegation ACEs verified structurally.
 - [INC-007 PowerShell ADSI adapter incident](incidents/ASTRA-INC-007.md) — corrected implementation verified by ACL inspection.
@@ -114,3 +114,12 @@ Core checks passed with recorded exceptions. The historical DFSREvent failure ne
 - [PowerShell automation catalogue](../../scripts/README.md) — six local scripts recorded; environment-bound source retained privately pending public review.
 
 Next: protect existing recovery points and resolve INC-008, then effective positive/negative delegation and revocation tests, followed by CR-015 GPO and domain-client pilot. No effective access, resource permissions, hybrid identity or restore acceptance claimed.
+
+## Current Generation 4 checkpoint — 19 December 2026
+
+- [CR-015 Windows 11 domain client and pilot policy](gen4-client-policy-implementation.md) — successful domain join, secure channel, computer OU placement, standard-user sign-in, positive/negative GPO scope, observed password-required resume and both test accounts disabled.
+- [Pre-join cold export](gen4-recovery-baseline.md) — both VHDX containers validated; same-host copy, not a restore.
+- [Controlled backup retry](gen4-system-state-backup.md) — successful System State backup, four catalogue versions with three listing System State; [INC-008](incidents/ASTRA-INC-008.md) root cause not confirmed.
+- [NTP recurrence](incidents/ASTRA-INC-006.md) — manual rediscovery recovered external synchronization; automatic startup synchronization remains open.
+
+Next: refresh recovery baseline after the join and pilot, complete CR-014 effective delegation and revocation, address automatic time recovery, establish scheduled backup/retention and independent copies, test isolated restoration, and review outstanding directory warnings. Resource access, broader endpoint policy, Entra/Intune and high availability remain later scoped work. Prioritise AZ-104 before substantial expansion.

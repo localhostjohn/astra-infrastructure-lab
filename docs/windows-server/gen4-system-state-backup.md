@@ -64,3 +64,21 @@ An attempted refresh after OU provisioning on 17 December did not produce a new 
 | Recurring schedule | None |
 
 Second catalogue version protects the OU baseline before user/group/delegation work. A further system-state backup started at 20:56:39 after CR-014 and completed with errors at 21:14:53; **partial backup only, System State absent**. Both earlier catalogue versions remain listed as System State-capable. The latest summary reported three versions and zero HRESULTs, but Backup Events 7 and 519 and the CLI error contradicted that aggregate status. See [INC-008](incidents/ASTRA-INC-008.md) for the source-file read error, EFI fresh-backup retention warning and recovery gate. Preserve the older versions independently before retrying. No restore, independent offline copy or full-server recovery has been demonstrated. Monitor guest and host capacity before further versions; do not delete the last known-good version just to reclaim space.
+
+## 19 December 2026 — Controlled retry after INC-008
+
+A pre-domain-join cold VM export was taken first; both VHDX containers passed validation. It is an interim same-host copy, not independent recovery evidence. The EFI partition inventory showed 100 MiB EFI, 16 MiB reserved, approximately 63.37 GiB OS and 524 MiB recovery; no partition change or repair was performed.
+
+| Check | Observed |
+|---|---|
+| Start / reported completion | 19:32:37 / 19:57 (approximately 24 minutes) |
+| Version identifier | 12/19/2026-19:32 |
+| CLI outcome | System-state backup successfully completed |
+| LastBackupResultHR / DetailedHR | 0 / 0 |
+| CurrentOperationStatus | NoOperationInProgress |
+| Catalogue versions | 4 |
+| System State listed | 17 Dec 20:41; 18 Dec 19:22; 19 Dec 19:32 |
+| Partial version | 18 Dec 20:56; System State absent |
+| Free space afterwards | 26.85 GiB of 63.98 GiB |
+
+Three versions list System State; the earlier failed partial entry was retained. The successful retry establishes functional recovery of the backup operation, not the cause of the earlier failure. No post-retry Backup Event 4 or storage-event review was supplied, and no restore was performed. The successful backup predates CR-015 domain join and pilot account changes; a new baseline, schedule, capacity planning, independent copies and isolated recovery remain outstanding. See [CR-015](gen4-client-policy-implementation.md) and [INC-008](incidents/ASTRA-INC-008.md).

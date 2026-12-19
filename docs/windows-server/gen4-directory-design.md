@@ -72,7 +72,7 @@ Use explicit OU distinguished names in provisioning, delegation and policy tooli
 |---|---|---|
 | ASTRA-CR-013 | Core enterprise OU structure | Implemented and accepted; 44 custom OUs, 45 protected total; see [CR-013 evidence](gen4-ou-implementation.md) |
 | ASTRA-CR-014 | RBAC and delegated administration | Provisioned; structural checks passed; effective access and revocation tests pending ([evidence](gen4-rbac-implementation.md)) |
-| ASTRA-CR-015 | Group Policy and client validation | Planned |
+| ASTRA-CR-015 | Group Policy and client validation | Pilot accepted 19 December; domain join, secure channel, positive and negative user GPO tests and account cleanup verified ([evidence](gen4-client-policy-implementation.md)) |
 | ASTRA-CR-016 | Tailscale Hyper-V subnet routing | Deferred |
 | ASTRA-CR-017 | Tailscale least-privilege access policies | Deferred |
 | ASTRA-CR-018 | Internal DNS over VPN / split DNS | Deferred |
@@ -97,3 +97,7 @@ Recreate staff user baseline (linked to the custom Accounts OU; desktop backgrou
 December 2026: directory/DNS, OUs, groups, GPOs, client, file services and backup. January 2027: Azure/AZ-104 reinforcement and separately scoped Entra Connect Sync, after identity baseline and recovery are validated. February: enterprise storage, SAN/NAS, RAID/iSCSI/LUNs. March: failover clustering. April onward: monitoring, backup, disaster recovery and operations. Storage and clustering are gated on completed AD foundations. No hybrid synchronisation is currently verified.
 
 This is a personal learning architecture, not an employer configuration or production directory export.
+
+## Pilot acceptance update — 19 December 2026
+
+One Windows 11 member workstation was joined directly to Devices / Pilot Devices. The user-session security pilot is linked to Testing and Development / Test Users; the in-scope standard user received the policy and password-required resume was observed, while the Operations control user did not receive it. Both test accounts are disabled. This validates only the pilot, not the proposed broad staff/device baseline. CR-014 effective delegated access, file permissions and revocation remain untested. See [CR-015](gen4-client-policy-implementation.md).

@@ -27,3 +27,18 @@ Same-SSD export is a local rollback asset, not protection against disk failure. 
 ## Follow-up — 17 December 2026
 
 A separate [post-promotion system-state backup](gen4-system-state-backup.md) has succeeded and been catalogue-verified on a second physical storage device. The original pre-AD export remains historical; its independent copy and isolated import test are still outstanding. System-state restoration is also untested.
+
+## 19 December 2026 — Pre-domain-join DC cold export
+
+After the existing post-CR-014 partial backup failure, a graceful shutdown was verified, with the VM Off and no checkpoints. An offline Hyper-V export completed before the Windows 11 computer joined the domain.
+
+| Export evidence | Observed |
+|---|---|
+| OS VHDX | 27.566 GiB |
+| Backup VHDX | 30.098 GiB |
+| Combined virtual-disk file sizes | 57.664 GiB |
+| VHDX validation | Test-VHD returned True for both |
+| Configuration | VMCX, VMGS and VMRS present |
+| Host free space after export | Internal 94.52 GiB; external 94.77 GiB |
+
+The export is on the physical host's internal storage, separate from the live OS VHDX on external storage but shared with the live backup VHDX. It is an interim local cold copy: container validation does not establish bootability, AD recoverability or independent media protection. No isolated import or recovery test has occurred. A subsequent controlled system-state retry succeeded before domain join; see [backup evidence](gen4-system-state-backup.md).
