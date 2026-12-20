@@ -1,6 +1,6 @@
 # Windows Server, AD DS and Virtualisation — Validation & Recovery
 
-**Status:** Documentation/test plan prepared on 2026-11-16. **No new live test executed as part of this documentation update.**
+**Status:** Historical plan prepared 2026-11-16; Generation 4 dated acceptance evidence through 20 December 2026 is recorded below. This documentation records user-operated lab tests; no additional live test ran through the editor.
 
 ## Evidence discipline
 
@@ -132,3 +132,23 @@ No additional live tests were run as part of the documentation edit.
 | SMB permissions, broader GPO baseline, hybrid identity | Not run | [Directory design](gen4-directory-design.md) |
 
 Latest accepted checks are point-in-time lab results. No restore was executed; no additional live tests were run through this documentation edit.
+
+## Generation 4 evidence checkpoint — 20 December 2026
+
+Environment: personal Hyper-V lab, operator: lab owner. Times are guest-reported local timestamps. Evidence sanitised; no raw output or identifiers published.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Scoped positive reset and genuine lockout/unlock | Pass | [CR-014](gen4-rbac-implementation.md) |
+| Negative control reset/unlock | Pass (denial; separate post-denial locked flag not captured for unlock) | [CR-014](gen4-rbac-implementation.md) |
+| Revocation after role removal | Initial fail; pass after ADWS restart and refreshed credentials | [CR-014](gen4-rbac-implementation.md) |
+| Three test identities disabled/unlocked, test policy removed, role empty | Pass | [CR-014](gen4-rbac-implementation.md) |
+| ADWS, DFSR, DNS, Netlogon, NTDS, W32Time | All running | Dated operator output |
+| DCDiag quiet checks | No failures reported | `dcdiag /q` |
+| Basic DNS test, DC SRV lookup | Pass | `dcdiag /test:DNS /DnsBasic`; explicit LDAP SRV lookup |
+| External time synchronisation | Pass at checkpoint; stratum 5, leap indicator 0, last sync 17:05:08 | `w32tm /query /status` and `/source`; [INC-006](incidents/ASTRA-INC-006.md) |
+| New post-join system-state backup / catalogue | Pass; completed 17:40, version 12/20/2026-17:16 | [Backup](gen4-system-state-backup.md) |
+| Retention and independent media protection | Open; catalogue no longer lists two older versions | [Backup](gen4-system-state-backup.md) |
+| Isolated restore, automatic cold-start NTP, other privilege/resource tests | Not run / open | [Phase 1 sign-off](gen4-phase1-signoff.md) |
+
+Phase 1 accepted only for defined, proven lab scope. Historical VirtualBox/Azure baseline register remains separate. Current DC health results are checkpoint-specific, not proof of all historical warnings resolved or production readiness.
