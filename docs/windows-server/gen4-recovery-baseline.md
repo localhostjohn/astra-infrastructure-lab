@@ -42,3 +42,7 @@ After the existing post-CR-014 partial backup failure, a graceful shutdown was v
 | Host free space after export | Internal 94.52 GiB; external 94.77 GiB |
 
 The export is on the physical host's internal storage, separate from the live OS VHDX on external storage but shared with the live backup VHDX. It is an interim local cold copy: container validation does not establish bootability, AD recoverability or independent media protection. No isolated import or recovery test has occurred. A subsequent controlled system-state retry succeeded before domain join; see [backup evidence](gen4-system-state-backup.md).
+
+## 20 December 2026 — Recovery review
+
+The [post-join System State backup](gen4-system-state-backup.md) completed at 17:40 and was catalogue-verified. The older cold export is still a pre-join, same-host asset and was not refreshed or imported in this session. Catalogue retention changed: two older System State versions are no longer listed; latest two remain. Independent copy, capacity/retention review, privately confirmed DSRM credentials and isolated recovery remain open. Never boot an exported duplicate DC on the active network. No production recovery acceptance claimed; see [Phase 1 sign-off](gen4-phase1-signoff.md).

@@ -223,7 +223,7 @@ See [CR-013 implementation and acceptance](windows-server/gen4-ou-implementation
 
 See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup](windows-server/gen4-system-state-backup.md) and [automation evidence](../scripts/README.md). Protect existing recovery points and resolve [INC-008](windows-server/incidents/ASTRA-INC-008.md) before further directory changes. Complete effective least-privilege tests, automatic time recovery, public script review, backup scheduling and independent isolated restore before expanding the estate. Retain the January AZ-104 priority.
 
-## Current Generation 4 checkpoint — 19 December 2026
+## Generation 4 checkpoint — 19 December 2026 (historical)
 
 | Workstream | Status |
 |---|---|
@@ -237,3 +237,18 @@ See [CR-014 implementation](windows-server/gen4-rbac-implementation.md), [backup
 | File services, Entra/Intune, second DC, clustering | Deferred |
 
 Next session (planned 20 December): review DC health/time and recovery capacity, plan a refreshed recovery baseline, run the CR-014 effective delegation and revocation matrix, disable temporary test identities and record the results. Reassess backup scheduling and independent isolated recovery. Prioritise January AZ-104 study before major infrastructure expansion; file services will be the next separately scoped deployment. See [CR-015](windows-server/gen4-client-policy-implementation.md).
+
+## Current Generation 4 checkpoint — 20 December 2026
+
+**Phase 1 lab foundation accepted; AZ-104 is now the primary study priority.** See the [sign-off](windows-server/gen4-phase1-signoff.md).
+
+| Workstream | Disposition |
+|---|---|
+| Core directory, DNS, OU baseline | Point-in-time health passed; prior foundation accepted |
+| CR-014 defined Service Desk delegation | Positive/negative reset and unlock tests, refreshed-context revocation retest and cleanup passed; broader privilege/resource tests open |
+| CR-015 domain client and pilot GPO | Accepted for the defined pilot on 19 December |
+| Recovery | New post-join System State backup completed and catalogue verified; independent copies, retention policy and isolated restore not yet validated |
+| INC-006 / INC-008 | Current time synchronised; backup functionality recovered; root causes and durable resilience follow-up open |
+| New infrastructure | Pause until AZ-104 study/exam priority is met; file server next separately scoped deployment |
+
+No new VMs, hybrid identity, DHCP, file services, secondary DC, clustering, VPN expansion or wider endpoint policy in this phase. Continue maintenance necessary to preserve recovery points; plan independent offline copies and isolated recovery before expansion. Do not present the lab as production-ready. Use the existing Azure learning workstream rather than expanding the local estate.

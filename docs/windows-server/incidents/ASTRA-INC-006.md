@@ -26,3 +26,7 @@ Repeated startup recovery failure is now observed rather than a one-off. DNS rea
 Following the offline DC export and restart, core service and targeted DCDiag checks passed but the time source was again Local CMOS Clock. The external peer resolved successfully during the later check; guarded manual rediscovery succeeded. At 19:31:15 the external peer was selected, stratum 5, leap indicator 0, last sync error 0, phase offset approximately 1.59 seconds. This is a point-in-time measurement, not a controlled accuracy benchmark. No new Event 134 output was supplied for this recurrence.
 
 Automatic recovery remains unproven. Review startup DNS readiness, appropriate redundant time peers and reliable-source advertising during upstream loss; verify member time synchronization separately. The incident remains open for durable remediation.
+
+## 20 December 2026 — Final Phase 1 point-in-time check
+
+All six checked core services (including W32Time) were running, and basic DNS and DC SRV discovery succeeded. Windows Time reported an externally synchronised secondary source (stratum 5), leap indicator 0, poll interval 256 seconds and last successful sync at 17:05:08. No cold-start recovery test or controlled upstream-loss test was performed today; this healthy checkpoint does not close the recurring-startup incident. Durable automatic recovery, peer resilience and member time checks remain scoped follow-up. See [Phase 1 sign-off](../gen4-phase1-signoff.md).

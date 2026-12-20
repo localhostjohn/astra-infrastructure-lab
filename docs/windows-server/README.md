@@ -2,7 +2,7 @@
 
 **Documentation baseline:** 2026-11-16  
 **Scope:** Personal lab only; not NHSBSA production infrastructure.  
-**Evidence state:** 19 December 2026 — Generation 4 Hyper-V forest, DNS, OU hierarchy, role provisioning, structural delegation and a Windows 11 client/user-policy pilot verified. The controlled system-state backup retry succeeded before the domain join; the earlier partial entry remains documented. Effective delegated AD access and revocation, a post-join recovery baseline, automatic NTP startup recovery, independent copies, isolated restoration and wider security hardening remain outstanding. Earlier VirtualBox and Azure exercises are separate historical evidence.
+**Evidence state:** 20 December 2026 — Generation 4 Hyper-V forest, DNS, OU hierarchy, role provisioning, defined CR-014 delegation tests, Windows 11 client/user-policy pilot and post-join system-state backup validated. The Phase 1 lab baseline is accepted within this scope; automatic NTP startup recovery, backup retention/independent copies, isolated restore, broader security tests and resource access remain outstanding. Historical VirtualBox and separate Azure exercises are not implied to be current or integrated.
 
 ## Purpose
 
@@ -40,8 +40,8 @@ The second VM was created and left powered off. The next step is to confirm that
 | [Azure VM deployment](azure-vm-deployment.md) | Azure IaaS hosting, access, network controls and cost | Written; live configuration pending |
 | [AD DS and DNS](adds-and-dns.md) | Directory architecture, DNS prerequisites, admin tasks and checks | Local domain and forward DNS checks recorded in the checkpoint above; LDAP SRV lookup pending |
 | [Group Policy](group-policy.md) | GPO design, scope, troubleshooting and rollback | Historical exercises recorded; Generation 4 user pilot passed; wider effective-policy testing pending |
-| [Security and delegation](security-and-delegation.md) | Least privilege, role separation and service-account validation | Historical exercises recorded; test matrix pending |
-| [Validation and recovery](validation-and-recovery.md) | Read-only checks, evidence register, restore exercises and sign-off | Dated core and client pilot checks recorded; effective delegation and isolated restoration pending |
+| [Security and delegation](security-and-delegation.md) | Least privilege, role separation and service-account validation | Scoped Gen 4 delegated reset/unlock, denial and refreshed-context revocation passed; wider privilege tests pending |
+| [Validation and recovery](validation-and-recovery.md) | Read-only checks, evidence register, restore exercises and sign-off | Dated core, client, scoped delegation and catalogue checks recorded; isolated restoration pending |
 
 Also see the existing [Active Directory overview](../active-directory.md), [reference architecture](../architecture.md) and [portfolio evidence checklist](../../evidence/portfolio-evidence-checklist.md).
 
@@ -115,7 +115,7 @@ Core checks passed with recorded exceptions. The historical DFSREvent failure ne
 
 Next: protect existing recovery points and resolve INC-008, then effective positive/negative delegation and revocation tests, followed by CR-015 GPO and domain-client pilot. No effective access, resource permissions, hybrid identity or restore acceptance claimed.
 
-## Current Generation 4 checkpoint — 19 December 2026
+## Generation 4 checkpoint — 19 December 2026 (historical)
 
 - [CR-015 Windows 11 domain client and pilot policy](gen4-client-policy-implementation.md) — successful domain join, secure channel, computer OU placement, standard-user sign-in, positive/negative GPO scope, observed password-required resume and both test accounts disabled.
 - [Pre-join cold export](gen4-recovery-baseline.md) — both VHDX containers validated; same-host copy, not a restore.
@@ -123,3 +123,12 @@ Next: protect existing recovery points and resolve INC-008, then effective posit
 - [NTP recurrence](incidents/ASTRA-INC-006.md) — manual rediscovery recovered external synchronization; automatic startup synchronization remains open.
 
 Next: refresh recovery baseline after the join and pilot, complete CR-014 effective delegation and revocation, address automatic time recovery, establish scheduled backup/retention and independent copies, test isolated restoration, and review outstanding directory warnings. Resource access, broader endpoint policy, Entra/Intune and high availability remain later scoped work. Prioritise AZ-104 before substantial expansion.
+
+## Current Generation 4 checkpoint — 20 December 2026
+
+- [Phase 1 sign-off and exam-priority handover](gen4-phase1-signoff.md) — accepted for narrowly defined lab scope.
+- [CR-014 effective delegation](gen4-rbac-implementation.md) — permitted resets/unlocks, denied control actions, group revocation retest and cleanup verified; initial unexpected post-revocation reset recorded.
+- [Health and validation](validation-and-recovery.md) — six services running; DCDiag quiet with no reported failures, DNS and SRV checks passed; external NTP synchronised at this checkpoint.
+- [Recovery refresh](gen4-system-state-backup.md) — CLI and catalogue confirm new post-join System State version, with two older versions no longer listed. Isolated recovery and independent copies remain unverified.
+
+AZ-104 preparation is the immediate priority; do not provision new services as part of this sign-off. Review durable time recovery, retention, storage/backup events and independent isolated restoration as separately scoped resilience work. Broader privilege/resource tests remain open.

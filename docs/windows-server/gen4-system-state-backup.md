@@ -82,3 +82,20 @@ A pre-domain-join cold VM export was taken first; both VHDX containers passed va
 | Free space afterwards | 26.85 GiB of 63.98 GiB |
 
 Three versions list System State; the earlier failed partial entry was retained. The successful retry establishes functional recovery of the backup operation, not the cause of the earlier failure. No post-retry Backup Event 4 or storage-event review was supplied, and no restore was performed. The successful backup predates CR-015 domain join and pilot account changes; a new baseline, schedule, capacity planning, independent copies and isolated recovery remain outstanding. See [CR-015](gen4-client-policy-implementation.md) and [INC-008](incidents/ASTRA-INC-008.md).
+
+## 20 December 2026 — Post-domain-join and delegation acceptance backup
+
+Following CR-014 effective-access testing and cleanup, the six core services and point-in-time DC, DNS and time checks passed. Destination E: was Healthy with 26.85 GiB free before starting Windows Server Backup. Elevated `wbadmin start systemstatebackup -backupTarget:E:` completed successfully; CLI and catalogue evidence agree.
+
+| Check | Observed |
+|---|---|
+| Version identifier | 12/20/2026-17:16 |
+| Start / completion (guest timestamps) | 17:16 / 17:40 (approximately 23–24 minutes) |
+| CLI outcome | System-state backup successfully completed |
+| Recovery types in new catalogue entry | Volumes, files, applications, System State |
+| Catalogue versions after backup | 3 |
+| System State listed | 19 Dec 19:32; 20 Dec 17:16 |
+| Historical partial version retained | 18 Dec 20:56; System State absent |
+| Destination free space afterwards | 31.95 GiB; Healthy |
+
+The previously listed 17 Dec 20:41 and 18 Dec 19:22 System State-capable versions are no longer in the catalogue. Free space increased by 5.10 GiB. Retention/space reclamation is a possible explanation, but the mechanism was not verified; no manual version deletion was reported. Do not equate catalogue absence with proof that data is recoverable elsewhere. Retention and event-log review, recurring scheduling, capacity planning and independent offline copies remain priority recovery follow-ups. A full restore was deliberately not performed on the active DC. The new catalogue entry supports a refreshed local recovery baseline but does not prove recoverability or independent media protection. See [Phase 1 sign-off](gen4-phase1-signoff.md) and [INC-008](incidents/ASTRA-INC-008.md).
