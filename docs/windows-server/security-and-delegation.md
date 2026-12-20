@@ -1,6 +1,6 @@
 # Windows Server Security, Delegation and Service Accounts
 
-**Status:** Historical lab exercises recorded; permission matrix and fresh retesting pending.
+**Status:** Historical lab exercises recorded; defined Gen 4 scoped password-reset/unlock, control denials and refreshed-context revocation validated on 20 December. Broader privilege, service-account and resource-access acceptance remain separate.
 
 ## Principles
 
@@ -62,3 +62,7 @@ These commands require suitable privileges and tools. Avoid collecting or publis
 ## 19 December 2026 — Pilot boundary
 
 [CR-015](gen4-client-policy-implementation.md) verified standard-user workstation authentication, scoped GPO application, out-of-scope GPO exclusion and cleanup of the two test identities. Enhanced-session remote sign-in was denied for the in-scope test user; basic console sign-in worked without new remote-login privileges. These observations are not proof of effective AD delegation. CR-014 permitted reset/unlock, denied out-of-scope administrative operations, unauthorized privilege tests and revocation remain outstanding. No new privileges are inferred from the policy test.
+
+## 20 December 2026 — Effective delegation boundary accepted
+
+[CR-014](gen4-rbac-implementation.md) records the positive password reset (timestamp and audit event), genuine account lockout and unlock, denied out-of-scope reset/unlock, initially unexpected successful reset after role removal, then denied reset after management service and credential refresh with unchanged timestamp. All three synthetic accounts were disabled and unlocked afterwards, the temporary fine-grained password policy removed and the role group emptied. Default domain lockout threshold 0 remains a review item; the global policy was not changed. The predefined domain accounts and groups in the default Users/Builtin containers were left in place; custom workforce identities, administrators and role groups remain in purpose-built OUs. Immediate token invalidation, broader OU changes and group administration, ordinary-user negative tests, SMB/AGDLP resource access and wider security hardening remain untested.
