@@ -1,6 +1,6 @@
 # ASTRA-CR-014 — Role-based access and scoped administration
 
-**Date:** 18 December 2026. **Status:** Provisioning and directory ACL inspection passed; effective-access acceptance remains open. All names below are synthetic reference examples; no raw directory export, live endpoints, credential material or ACL identifiers are included.
+**Dates:** 18–20 December 2026. **Status:** Provisioning, ACL inspection and defined Service Desk password-reset/unlock, out-of-scope denial and refreshed-context revocation tests passed. Broader privilege and resource-access tests remain open. All names below are synthetic reference examples; no raw directory export, live endpoints, credential material or ACL identifiers are included.
 
 ## Objective and preparation
 
@@ -102,4 +102,26 @@ Next at the 18 December checkpoint: complete CR-014 effective permissions and re
 
 The controlled backup retry succeeded before CR-015, with System State listed in the new catalogue version; a same-host cold export also passed VHDX checks. The backup incident's root cause and restore acceptance remain open. The client and user GPO pilot subsequently passed positive/negative scope tests; LAB-SD-TST01 and LAB-SD-CTRL01 were temporarily enabled for authentication testing and confirmed disabled again. The earlier account counts and memberships are provisioning checkpoint evidence.
 
-**CR-014 acceptance remains outstanding:** the pilot did not test delegated operator password resets, unlocking, out-of-scope administrative denials or revocation; no resource access was tested. Use the existing test matrix for the next session. Refresh the recovery baseline after CR-015 and before further substantial changes. See [CR-015](gen4-client-policy-implementation.md).
+**At the 19 December checkpoint, CR-014 effective-access acceptance remained outstanding:** the pilot did not test delegated operator password resets, unlocking, out-of-scope administrative denials or revocation; no resource access was tested. Use the existing test matrix for the next session. Refresh the recovery baseline after CR-015 and before further substantial changes. See [CR-015](gen4-client-policy-implementation.md).
+
+## 20 December 2026 — Defined effective-access acceptance
+
+Operator: lab owner; personal Hyper-V DC and synthetic test identities only. All three identities began disabled. Group membership, intended OU boundaries and credentialed read access were verified. An initial alternate-credential authentication exception was isolated by explicitly targeting the DC and using the domain-qualified test identity; the individual causal factor was not established. Secure prompts were used; no credentials were recorded.
+
+| Test | Expected | Observed |
+|---|---|---|
+| In-scope password reset as delegated operator | Allowed | Pass; password timestamp changed at 16:34:50; Security Event 4724 Audit Success later verified caller/target |
+| Lockout precondition | Genuinely locked | Pass; domain default threshold 0, no fine-grained policy for in-scope user; temporary policy scoped to disposable identities only (threshold 3, 10-minute duration/window), LockedOut True at count 3 |
+| In-scope unlock as delegated operator | Allowed | Pass; LockedOut changed to False, bad password count 0 |
+| Out-of-scope password reset | Denied | Pass; Access is denied and timestamp unchanged |
+| Out-of-scope unlock of locked control identity | Denied | Pass; insufficient access rights (8344), confirmed locked before request; separate post-denial status was not captured |
+| Remove operator from delegated role | Membership removed | Pass; Domain Users only in direct membership listing |
+| First reset after removal | Denied | **Fail**; timestamp updated at 16:55:36, Event 4724 Audit Success identified the delegated operator |
+| Revocation after refreshed authentication | Denied | Pass; credentialed read succeeded, reset returned Access is denied, password timestamp unchanged at 16:55:36 |
+| Cleanup | All test identities disabled, temporary policy removed, role empty | Pass; all three disabled and unlocked; policy and role-member queries returned no entries |
+
+The Reset Password and lockout-property ACEs were observed inherited from the scoped role; no direct operator ACE was found in the focused inspection, and current authorisation group enumeration omitted the role. The initial revocation failure was investigated through actual password timestamps and Security Event 4724 rather than assumed to be a command error. After restarting AD Web Services (brief management interruption) and establishing fresh credentials with a reset temporary password, authentication succeeded and the reset was denied. An existing authentication context is plausible; the exact ticket/token/cache mechanism was not established. Immediate revocation of every outstanding session is **not** claimed. Operational lesson: refresh and validate effective access after membership removal, and disable compromised/temporary identities when appropriate.
+
+A local logon-type denial during the lockout exercise did not justify granting new DC logon rights; the controlled authentication attempts were restricted to the two disposable accounts. The default domain password policy was not changed. Default threshold 0 is an outstanding security-policy review item, not an accepted production setting. Temporary policy scope and membership were removed; the two role-based OU ACLs were retained.
+
+**Disposition:** defined password-reset/unlock and refreshed-context revocation pilot accepted. Arbitrary user/group administration, ordinary-user negative tests, finance/HR file permissions, broad security hardening and immediate token invalidation remain untested. See [Phase 1 sign-off](gen4-phase1-signoff.md).
