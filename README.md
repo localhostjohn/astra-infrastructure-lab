@@ -25,6 +25,7 @@ The aim is to develop practical infrastructure skills by building services, unde
 | Entra synchronisation | Planned; no completed end-to-end hybrid identity validation claimed | Identity lifecycle and hybrid architecture |
 | VLAN segmentation | Planned; not claimed as implemented on the home network | Routing, switching and trust boundaries |
 | Infrastructure as code | Learning roadmap | Terraform, Bicep and repeatable deployment |
+| ASTRA Connect VPN | v0.22 prototype and first isolated pilot prepared; 624 local Python tests passed; no live WireGuard or native device acceptance | VPN control plane, device identity, peer revocation, routing, operational acceptance |
 
 These are summaries of previous lab exercises, not a claim that the entire environment is currently online or that all components have passed production acceptance testing. Screenshots and test results will be added only after they have been reviewed and sanitised.
 
@@ -164,6 +165,10 @@ The [read-only AD inventory script](scripts/README.md) provides a concrete, revi
 ## Network troubleshooting automation
 
 [Astra Network Triage](tools/network-triage/README.md) collects read-only Windows network configuration, name-resolution, ICMP, TCP and optional HTTP/HTTPS evidence for a selected service. It includes structured reports, next-check guidance, mocked and loopback tests, and [planned controlled fault scenarios](tools/network-triage/LAB-SCENARIOS.md). Runtime and lab validation are tracked separately; illustrative output is not live evidence.
+
+## ASTRA Connect — VPN engineering pilot
+
+[ASTRA Connect](docs/astra-connect/README.md) is an original WireGuard-based personal VPN control-plane workstream. v0.22 includes a read-only Hyper-V readiness planner and offline transfer media, with the first actual encrypted application-traffic and revocation trial still outstanding. See the [isolated pilot acceptance plan](docs/astra-connect/pilot-acceptance.md) and [engineering journal entry](docs/engineering-journal/entries/2026-12-21-astra-connect-pilot-preparation.md). Existing remote access stays in place. No production-readiness claim, source release or real credentials are published here.
 
 ## Getting started
 
