@@ -10,3 +10,7 @@ Recreate diagrams and screenshots using fictional identities and documentation-o
 Use [backup-restore-evidence-template.md](backup-restore-evidence-template.md) for future repository-integrity and application-recovery exercises. Keep the template at **NOT RUN** until the corresponding test has actually been completed.
 
 The dated [9 September 2026 backup and recovery record](2026-09-09-raspberry-pi-backup-recovery.md) is the current source for passed backup, retention and disposable-file restore claims.
+
+## Storage-area network evidence
+
+[27 December 2026 iSCSI SAN validation](2026-12-27-iscsi-san-validation.md) records the actual single-client block-storage path, authenticated session, healthy GPT/NTFS volume and matching SHA-256 file hashes. Reconnect persistence, unauthorised-initiator denial, performance, redundancy and clustering are not claimed as passed.
