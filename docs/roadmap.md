@@ -252,3 +252,7 @@ Next session (planned 20 December): review DC health/time and recovery capacity,
 | New infrastructure | Pause until AZ-104 study/exam priority is met; file server next separately scoped deployment |
 
 No new VMs, hybrid identity, DHCP, file services, secondary DC, clustering, VPN expansion or wider endpoint policy in this phase. Continue maintenance necessary to preserve recovery points; plan independent offline copies and isolated recovery before expansion. Do not present the lab as production-ready. Use the existing Azure learning workstream rather than expanding the local estate.
+
+## iSCSI SAN checkpoint — 27 December 2026
+
+The [isolated Hyper-V iSCSI SAN](storage/iscsi-san-lab.md) now presents a 10 GiB LUN to a single authorised Windows client; CHAP login, NTFS volume and file-hash integrity passed. [Sanitised evidence](../evidence/2026-12-27-iscsi-san-validation.md) retains observed failures and corrections. Next bounded SAN session: safely reconnect the existing LUN, verify its stored data hash, and separately test access denial. Do not extend to clustering or multi-host access until these are tested. Existing Tailscale remains; experimental VPN development is paused. AZ-104 remains the primary development focus, with other lab expansion deferred.

@@ -123,4 +123,6 @@ Astra can therefore act as the technical laboratory while this journal preserves
 | [EXP-002 — Validate Portainer selective mTLS and upgrade recovery](experiments/EXP-002-validate-portainer-selective-mtls.md) | Experiment | Validated | Confirms Portainer survives the upgrade with mTLS and recovery access, including repair of the broken Docker-name upstream dependency. |
 | [ADR-003 — Evaluate AWS EC2 for private Nextcloud](decisions/ADR-003-evaluate-aws-ec2-private-nextcloud.md) | Architecture decision | Proposed | Evaluates an EC2-hosted Nextcloud proof of concept with private DNS, NPM, Tailscale, costs and recovery requirements. |
 
+| [2026-12-27 — Build and troubleshoot an iSCSI SAN](entries/2026-12-27-iscsi-san-lab.md) | Engineering entry | Validated within single-client scope | Block storage, private network, CHAP, TCP troubleshooting and file integrity; recovery tests remain pending. |
+
 Update this table when a record becomes important enough to act as a journal milestone.
