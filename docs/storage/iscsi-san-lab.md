@@ -2,7 +2,7 @@
 
 **Date:** 27 December 2026  
 **Scope:** Personal ASTRA Generation 4 Hyper-V lab, isolated disposable storage only.  
-**Status:** Implemented and validated for a single authenticated Windows initiator and a read/write integrity test. Reconnect, negative-access and independent recovery tests remain outstanding. See [dated evidence](../../evidence/2026-12-27-iscsi-san-validation.md).
+**Status:** Implemented and validated for a single authenticated Windows initiator, read/write integrity and manual reconnect with retained data after shutdown/reboot (SAN-12). Independent negative-access, backup/restore, performance and failover tests remain outstanding. See [dated evidence](../../evidence/2026-12-27-iscsi-san-validation.md).
 
 ## Purpose and architecture
 
@@ -120,7 +120,7 @@ exit
 
 The ACL should map LUN 0 to the approved initiator. The CHAP secret must be a unique lab-only 12–16 byte value compatible with Windows; in this test a short alphanumeric secret in that range was used. Choose and retain it privately; never use the placeholder literally, never publish credentials or raw target configuration, and never capture screenshots containing the secret. CHAP authenticates the initiator but does **not** encrypt iSCSI data. Discovery, per-ACL authentication, network isolation, encryption and multi-host access are separate controls. The isolated, single-client model is deliberate.
 
-`saveconfig` writes persistent LIO configuration (which may include secrets). Protect that file; do not copy it into this repository. Verify persistence with a controlled reboot before claiming it survives restart.
+`saveconfig` writes persistent LIO configuration (which may include secrets). Protect that file; do not copy it into this repository. The pre-client configuration survived a controlled reboot; the later SAN-12 test also confirmed the corrected portal and original file survived a full lab shutdown and restart.
 
 ## 4. Attach the Windows initiator
 
@@ -172,8 +172,8 @@ Copy a disposable reference file from local temporary storage to the verified SA
 
 - Start the directory server if needed for domain sign-in, then the SAN, then the Windows client. Verify the target listener, authentication and disk before using the volume.
 - Before shutdown or a disconnect test, close all files/applications on the LUN. Gracefully shut down the Windows client first or offline **only the verified SAN disk** and disconnect that specific iSCSI session. Shut down the Ubuntu SAN with sudo poweroff or Hyper-V Shut Down, not force power-off. Shut the directory server down last if the lab is finished.
-- On reconnect, re-enumerate the disk and confirm expected iSCSI identity/capacity and existing GPT/NTFS partition before bringing it online if required. **Do not initialise or format again.** Read the existing test file and compare its hash to the original. This test remains pending.
-- Prove access denial using a separately scoped unauthorised test initiator or explicit negative-authentication test while the known-good authorised session is independently controlled. A rejected malformed CHAP secret is not by itself proof of complete access-control coverage.
+- On reconnect, re-enumerate the disk and confirm expected iSCSI identity/capacity and existing GPT/NTFS partition before bringing it online if required. **Do not initialise or format again.** Read the existing test file and compare its hash to the original. SAN-12 passed on 27 December: the portal was reachable, no automatic session existed, the authorised initiator manually reconnected with its existing CHAP settings, the original healthy NTFS volume returned and the existing file matched its original SHA-256. Automatic reconnection has not been demonstrated.
+- SAN-13: a separate 20 GiB Ubuntu test VM was created and installation started; installation completion, initiator installation, private-switch attachment and negative login are not yet confirmed. Complete installation, install the initiator tooling while on the temporary package network, then move the test VM exclusively to the private storage switch with a distinct static address and initiator IQN. Verify the portal is reachable, attempt login from the unapproved identity without modifying the target ACL or weakening CHAP, and confirm no session or LUN was exposed. Recheck the authorised client separately. A rejected malformed CHAP secret is not by itself proof of complete access-control coverage. Do not mount or format any unexpectedly visible device.
 - Avoid mounting a normal NTFS LUN read/write on multiple independent clients. Failover clustering/cluster-aware shared storage, reservation behaviour, multiple paths, replication, backups, throughput, latency, redundancy and encryption are separate exercises, not validated here.
 - No production, Fibre Channel, SAN array administration or full clustering competence is claimed by this lab. Retain Tailscale for existing remote access; the experimental VPN workstream is paused.
 
