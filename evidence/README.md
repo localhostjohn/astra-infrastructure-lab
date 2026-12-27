@@ -13,4 +13,4 @@ The dated [9 September 2026 backup and recovery record](2026-09-09-raspberry-pi-
 
 ## Storage-area network evidence
 
-[27 December 2026 iSCSI SAN validation](2026-12-27-iscsi-san-validation.md) records the actual single-client block-storage path, authenticated session, healthy GPT/NTFS volume and matching SHA-256 file hashes. Reconnect persistence, unauthorised-initiator denial, performance, redundancy and clustering are not claimed as passed.
+[27 December 2026 iSCSI SAN validation](2026-12-27-iscsi-san-validation.md) records the actual single-client block-storage path, authenticated session, healthy GPT/NTFS volume and matching SHA-256 file hashes. SAN-12 manual reconnect and persisted file hash after shutdown/reboot passed. Independent unauthorised-initiator denial, backup/restore, performance, redundancy and clustering are not claimed as passed.
