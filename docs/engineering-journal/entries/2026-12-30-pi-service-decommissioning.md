@@ -2,7 +2,7 @@
 
 **Date:** 30 December 2026  
 **Environment:** Personal infrastructure lab; Raspberry Pi 5 (4 GiB RAM), Debian and Docker.  
-**Status:** Service decommissioning, measured capacity optimisation and dashboard/stack housekeeping complete. Final Portainer authentication-mode verification, additional backup transfer and full recovery testing remain open.
+**Status:** Service decommissioning, measured capacity optimisation and dashboard/stack housekeeping complete. Internal authentication is confirmed by the operator. Additional backup transfer, fresh-session login validation and full recovery testing remain open.
 
 ## Objective and scope
 
@@ -19,7 +19,7 @@ Reduce unnecessary resource consumption and simplify the always-on network-servi
 7. Confirmed all nine retired containers were stopped with an unless-stopped policy. Removed those specific containers without force or volume deletion, then selectively removed their images and an old hello-world test container/image. No broad Docker prune was used.
 
 8. Updated the Homepage service configuration, removing retired links and the Prometheus widget while preserving the existing layout category names. Recovered Uptime Kuma access; the dashboard contained no monitors, so five practical checks were created. Initial samples showed all five up: DNS resolution, AdGuard Web, gateway reachability, the HTTPS listener and internet connectivity. No notification delivery or independent out-of-band availability check was validated.
-9. Identified a second Authentik dependency inside Portainer: application-level OAuth was still configured despite removal of NGINX forward-auth references. The administrator recovery procedure used the existing Portainer password-reset helper; successful local administrator login was subsequently reported, and a client-certificate selection prompt was observed. Internal-only authentication was requested but a fresh-login test after switching off OAuth remains to be confirmed. The operator confirmed the final four managed stacks and five running containers after removing obsolete stack records.
+9. Identified a second Authentik dependency inside Portainer: application-level OAuth was still configured despite removal of NGINX forward-auth references. The administrator recovery procedure used the existing Portainer password-reset helper; successful local administrator login was subsequently reported, and a client-certificate selection prompt was observed. The operator later confirmed Portainer was configured for internal authentication, eliminating the configured OAuth dependency. A separate fresh-session login test after switching off OAuth has not been independently evidenced. The operator confirmed the final four managed stacks and five running containers after removing obsolete stack records.
 
 ## Measured results
 
@@ -41,7 +41,7 @@ These are point-in-time measurements taken from the lab terminal; memory and fil
 | --- | --- | --- |
 | AdGuard Home | DNS and DHCP; native administration | Container running; DNS response and HTTPS login validated during change |
 | NGINX Proxy Manager | Private HTTPS reverse proxy | Container running; syntax validation passed |
-| Portainer | Docker administration | UI and administrator login restored; four managed stacks and five running containers confirmed; internal-only authentication retest outstanding |
+| Portainer | Docker administration | UI and administrator login restored; four managed stacks and five running containers confirmed; internal authentication confirmed; fresh-session retest outstanding |
 | Homepage | Service portal | Container running and healthy; obsolete service links removed |
 | Uptime Kuma | Availability monitoring | UI accessible; five configured monitors showed successful initial samples |
 | Tailscale (host service) | Private access | Peer connectivity observed after stopping redundant workloads |
@@ -51,7 +51,7 @@ These are point-in-time measurements taken from the lab terminal; memory and fil
 - Persistent volumes and original bind-mounted data were intentionally retained. No secrets, backup contents, private addresses, environment files, credentials or certificate material are published.
 - A private off-device backup copy and its matching SHA-256 establish transfer integrity, not full application recoverability. A full restoration exercise has not been performed.
 - A configuration backup is available for AdGuard, and the former Authentik proxy directives were retained for rollback. Reinstating removed workloads would require restoring or redeploying their saved Compose projects/images and data, and restoring any relevant private proxy configuration.
-- Full DHCP lease-renewal testing, negative-control mTLS testing, restart validation, Portainer internal-only authentication verification and notification delivery remain outstanding. The pre-reset backups for Uptime Kuma and Portainer were requested after the original verified archive was created; confirm these later backups exist and transfer them separately (or regenerate the consolidated archive and verify its checksum). Portainer displayed an available LTS patch update; schedule that independently.
+- Full DHCP lease-renewal testing, negative-control mTLS testing, restart validation, a fresh-session Portainer login after the authentication-mode change and notification delivery remain outstanding. The pre-reset backups for Uptime Kuma and Portainer were requested after the original verified archive was created; confirm these later backups exist and transfer them separately (or regenerate the consolidated archive and verify its checksum). Portainer displayed an available LTS patch update; schedule that independently.
 - The existing backup repository integrity and complete application recovery exercises remain separate open workstreams.
 
 ## Engineering reflection
