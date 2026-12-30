@@ -6,6 +6,8 @@ This workstream documents practical Linux and infrastructure operations on the p
 
 **Current baseline — 30 December 2026:** the Pi is a dedicated core network-services node. Docker runs five retained containers: AdGuard Home, NGINX Proxy Manager, Portainer, Homepage and Uptime Kuma. Host-installed Tailscale remains the private management boundary. Authentik, the Grafana/Prometheus/Node Exporter monitoring stack, NetAlertX and the RustDesk server containers have been decommissioned; their persistent data and private backups are retained. DNS response and native AdGuard administration over HTTPS were validated during the change; full DHCP lease-renewal and broader retained-service validation are not claimed. See [CHG-001: service decommissioning and capacity optimisation](engineering-journal/entries/2026-12-30-pi-service-decommissioning.md) for measured results, recovery controls and remaining assurance follow-up. The operator confirmed four Portainer-managed stacks, internal Portainer authentication and five working initial Uptime Kuma monitors; the final off-device backup checksum matched.
 
+The [PowerShell infrastructure console](engineering-journal/entries/2026-12-30-powershell-infrastructure-console.md) now provides a tested SSH alias and read-only remote memory, filesystem and container inventory from Windows without an interactive SSH session. Agent persistence after restart remains to be checked.
+
 Historical backup scheduling, retention and disposable-file recovery exercises remain relevant. The repository integrity check and complete application recovery remain outstanding. Historical RustDesk validation below describes an earlier architecture, not a running service.
 
 ## Illustrative service architecture
