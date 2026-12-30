@@ -29,3 +29,7 @@ Hostname, static networking and UK time zone verified. Windows servicing and int
 ## Implementation follow-up — 17 December 2026
 
 The acceptance section above describes the 16 December checkpoint. AD DS and DNS have since been deployed; see [directory implementation](gen4-directory-implementation.md). Host storage mapping established that the live VHDX resides on USB-attached storage, with a second 64 GiB dynamic backup VHDX on the internal NVMe device, attached at SCSI location 2. Hyper-V time synchronization was disabled for the DC after configuring external NTP. See [system-state backup](gen4-system-state-backup.md) and [time incident](incidents/ASTRA-INC-006.md). Both disks share the same host failure domain; independent offline protection and restoration testing remain outstanding.
+
+## Host administration checkpoint — 30 December 2026
+
+The v1.2 [PowerShell infrastructure console](../engineering-journal/entries/2026-12-30-powershell-infrastructure-console.md) adds a read-only `Get-VM` inventory command. The first normal-session attempt failed due to authorisation. The intended lab account was added to the local Hyper-V Administrators group and membership was confirmed. This is a host virtualisation management role with significant privileges, not a read-only role or AD DS delegation. The user must refresh their Windows security token and retest effective access; neither successful inventory nor revocation has yet been demonstrated.
