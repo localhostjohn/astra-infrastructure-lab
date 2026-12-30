@@ -17,9 +17,9 @@ The aim is to develop practical infrastructure skills by building services, unde
 | Intune & Conditional Access | Astra baseline policy catalogue documented; implementation and validation still pending | Endpoint management, compliance, strong authentication, staged rollout and evidence |
 | Service accounts | Dedicated account/group and scheduled-task exercise completed and validated | Least privilege and non-interactive logon |
 | Azure | Windows Server VM and supporting cloud networking used for lab administration | Compute, virtual networking, access and cost awareness |
-| Raspberry Pi | Pi 5, Docker, Portainer, Tailscale subnet routing and private remote access configured; service access validated from an iPhone over cellular; self-hosted RustDesk server deployed and Windows client registration validated | Linux, containers, private networking, remote administration and endpoint control |
+| Raspberry Pi | [CHG-001](docs/engineering-journal/entries/2026-12-30-pi-service-decommissioning.md) reduced the Pi to five core containers; Tailscale and private SSH administration retained; retired service data backed up | Lifecycle management, Linux, containers, private networking and recovery |
 | Private DNS & TLS | AdGuard Home provides DNS; Tailscale Split DNS resolves the private home.arpa namespace; Nginx Proxy Manager serves trusted HTTPS using the Astra Root CA | DNS architecture, certificate trust, private service naming and secure remote access |
-| Monitoring | Prometheus/Grafana monitoring added alongside Uptime Kuma; host dashboard work completed, with alerting and controlled-outage validation still in progress | Metrics, dashboards, availability, alerting and incident response |
+| Monitoring | Uptime Kuma retained with five successful initial monitoring checks; former Grafana/Prometheus metrics stack retired; alert delivery and outage validation remain pending | Availability monitoring, incident response and notification design |
 | SAN / block storage | [Single-client Hyper-V iSCSI pilot](docs/storage/iscsi-san-lab.md) validated with a 10 GiB LUN, CHAP and matching file hashes; reconnect and unauthorised-access tests pending | Block storage, isolated networks, authentication, disk provisioning and troubleshooting |
 | Backup | Scheduled backup, retention dry run and isolated test-file restore recorded; integrity and application recovery outstanding | Backup design, retention and restore verification |
 | Discord automation | Astra server structure successfully bootstrapped with a reusable Python/JSON tool; generic version retained under `tools/` | Automation, configuration-as-code concepts, permissions and repeatability |
@@ -37,13 +37,19 @@ These are summaries of previous lab exercises, not a claim that the entire envir
 
 A dedicated Ubuntu/LIO iSCSI target on an isolated Hyper-V private network presented a 10 GiB block device to the existing Windows 11 lab client via a dedicated storage NIC. The authorised initiator connected with CHAP, Windows created a GPT/NTFS volume, and SHA-256 hashes matched after a real file copy and readback. Troubleshooting resolved host memory, incorrect TCP port and CHAP login obstacles. See the [build and operations runbook](docs/storage/iscsi-san-lab.md), [dated validation evidence](evidence/2026-12-27-iscsi-san-validation.md) and [engineering journal](docs/engineering-journal/entries/2026-12-27-iscsi-san-lab.md). A post-mount reconnect/data persistence test and independent negative-access test remain outstanding. This is a personal lab, not evidence of production SAN/Fibre Channel or clustering ownership. AZ-104 remains the primary development priority.
 
+## Core infrastructure optimisation and console — 30 December 2026
+
+[CHG-001](docs/engineering-journal/entries/2026-12-30-pi-service-decommissioning.md) retired nine unnecessary containers, reduced measured RAM use from 2.4 GiB to approximately 1.0 GiB and increased available storage from 8.1 GB to 17 GB at the change checkpoint. Authentication dependencies were migrated, backups were copied off-device and SHA-256 verified, and five Uptime Kuma monitors passed initial checks. Full application restore testing is not claimed.
+
+The [PowerShell infrastructure console](docs/engineering-journal/entries/2026-12-30-powershell-infrastructure-console.md) provides dedicated SSH key authentication, a saved alias, private service shortcuts and a verified read-only remote health command. Version 1.1's interactive menu was demonstrated; v1.2 Hyper-V inventory and network-diagnostic retests remain outstanding.
+
 ## Historical portfolio milestone — September 2026
 
 Astra's remote-access path is now validated end-to-end. The Raspberry Pi advertises the home LAN as a Tailscale subnet route, the route is approved in the Tailscale admin console, and Tailscale Split DNS sends queries for the private home.arpa namespace to AdGuard Home. Nginx Proxy Manager terminates HTTPS for the private service portal using an Astra-issued wildcard certificate chained to the Astra Root CA. An authorised iPhone successfully loaded the private portal over cellular data with Tailscale enabled.
 
 The exact private DNS names, home IP addresses, certificate material and device identifiers are intentionally not published in this repository. The public documentation records the architecture and validation outcome without exposing the live environment.
 
-A self-hosted RustDesk OSS service has also been added to the Pi as the remote endpoint-control layer. On 27 September 2026 the Windows client successfully registered through Tailscale and reached the Ready state. This checkpoint proves server/client registration only; MacBook Neo configuration, unattended-access validation and an off-site remote-control session are intentionally left as the next RustDesk test rather than being claimed as complete.
+A self-hosted RustDesk OSS service was added to the Pi during this historical exercise. On 27 September 2026 the Windows client registered through Tailscale and reached the Ready state. That checkpoint demonstrated registration only, not remote control. The RustDesk server was subsequently decommissioned in CHG-001 on 30 December 2026.
 
 
 
@@ -87,12 +93,10 @@ flowchart TB
     D --> G[Raspberry Pi 5]
     G --> H[Docker / Portainer]
     H --> I[Uptime Kuma]
-    G --> RD[RustDesk hbbs / hbbr]
-    RD -. Windows registration validated .-> A
-    G --> N[Prometheus / Grafana]
-    N --> O[Metrics dashboards]
-    N -. alerting validation in progress .-> P[Discord operations channels]
-    H -. DNS filtering workstream .-> J[AdGuard Home]
+    H --> J[AdGuard Home]
+    H --> N[NGINX Proxy Manager / Homepage]
+    A -->|SSH alias / read-only checks| G
+    I -. Notification validation pending .-> P[Operations notifications]
     G --> K[Backup repository]
     E -. Planned and subject to validation .-> L[Microsoft Entra ID]
     D -. Planned segmentation .-> M[VLANs and routed subnets]
