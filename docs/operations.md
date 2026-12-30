@@ -10,7 +10,7 @@ The Raspberry Pi workstream supports practical Linux administration, container m
 - Installed Docker and validated the engine with a basic test container.
 - Deployed Portainer and Uptime Kuma and accessed their interfaces in the lab.
 - Installed Tailscale on the Pi host and validated private remote SSH access.
-- Deployed a self-hosted RustDesk OSS server on the Pi and validated Windows client registration over Tailscale; cross-device remote-control testing remains pending.
+- Historically deployed a self-hosted RustDesk OSS server and validated Windows client registration over Tailscale; the server was decommissioned on 30 December 2026 before completing cross-device control validation.
 - Configured the Pi as a Tailscale subnet router for the home LAN and approved the advertised route in the Tailscale administration interface.
 - Configured Tailscale Split DNS for the private home.arpa namespace, forwarding those queries to AdGuard Home.
 - Validated the private service portal from an iPhone over cellular data with Tailscale enabled.
@@ -24,6 +24,9 @@ The Raspberry Pi workstream supports practical Linux administration, container m
 - Revalidated the protected Portainer path after the upgrade. Recreating the container removed the previous shared Docker-network dependency, so the NPM upstream was changed from container-name resolution to the Pi host's stable management address; mTLS rejection and direct recovery access remained intact.
 - Created AdGuard Home directories and developed a custom blocklist; broader network-wide filtering validation remains a separate workstream.
 - Recorded a successful scheduled Restic backup, non-destructive retention dry run and isolated disposable-file restore on 9 September 2026. Repository integrity and application-level recovery remain outstanding.
+
+- Completed [CHG-001](engineering-journal/entries/2026-12-30-pi-service-decommissioning.md), reducing the Pi to five running Docker containers while retaining Tailscale, private DNS and HTTPS, management and availability monitoring. Five initial Uptime Kuma checks passed; notification delivery and full recovery testing remain open.
+- Configured and demonstrated a [PowerShell infrastructure console](engineering-journal/entries/2026-12-30-powershell-infrastructure-console.md) with passphrase-protected SSH access and read-only remote health checks; v1.2 Hyper-V and network-diagnostic validation remains open.
 
 ## Operating principles
 
@@ -39,7 +42,7 @@ Record the image name and pinned version/digest, persistent volume paths, depend
 
 ### Remote endpoint control
 
-RustDesk is used as a private remote endpoint-control layer rather than as a public-facing service. The Astra design keeps Tailscale as the remote network boundary and uses the Pi-hosted RustDesk rendezvous and relay services for endpoint coordination. Do not publish server keys, endpoint IDs, passwords or live private addresses. Treat a client showing Ready as registration evidence only; unattended access and an actual remote session should be tested separately before claiming end-to-end control.
+Tailscale remains the private remote network-access boundary; SSH is the tested Linux administration mechanism. RustDesk was a historical private endpoint-control exercise, retired in CHG-001. The earlier Ready state only demonstrated registration, not end-to-end control. Do not publish private connection details or credentials. Any future graphical remote-control service requires separate justification, access design and validation.
 
 ### Monitoring
 
