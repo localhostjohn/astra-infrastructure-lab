@@ -4,7 +4,9 @@
 
 This workstream documents practical Linux and infrastructure operations on the personal Astra Raspberry Pi 5. It is a learning record, not a complete deployment package or a claim that every service is currently healthy. The existing [operations overview](operations.md) covers the broader principles; this page provides a more focused Pi runbook and evidence plan.
 
-The lab has included Docker, Portainer, Uptime Kuma, host-installed Tailscale, private remote access, a self-hosted RustDesk OSS server and Restic backup work. The MacBook Neo is now also installed and configured as a Tailscale endpoint on the Astra tailnet; its previous installation task is complete. AdGuard Home has been prepared and a custom blocklist developed, but a fully validated network-wide DNS deployment is not claimed. Backup scheduling, retention and a disposable-file restore have now been validated through actual terminal output. The repository integrity check and complete application recovery remain outstanding.
+**Current baseline — 30 December 2026:** the Pi is a dedicated core network-services node. Docker runs five retained containers: AdGuard Home, NGINX Proxy Manager, Portainer, Homepage and Uptime Kuma. Host-installed Tailscale remains the private management boundary. Authentik, the Grafana/Prometheus/Node Exporter monitoring stack, NetAlertX and the RustDesk server containers have been decommissioned; their persistent data and private backups are retained. DNS response and native AdGuard administration over HTTPS were validated during the change; full DHCP lease-renewal and broader retained-service validation are not claimed. See [CHG-001: service decommissioning and capacity optimisation](engineering-journal/entries/2026-12-30-pi-service-decommissioning.md) for measured results, recovery controls and remaining assurance follow-up. The operator confirmed four Portainer-managed stacks, internal Portainer authentication and five working initial Uptime Kuma monitors; the final off-device backup checksum matched.
+
+Historical backup scheduling, retention and disposable-file recovery exercises remain relevant. The repository integrity check and complete application recovery remain outstanding. Historical RustDesk validation below describes an earlier architecture, not a running service.
 
 ## Illustrative service architecture
 
@@ -18,11 +20,11 @@ flowchart TB
     P --> D[Docker Engine]
     D --> C[Portainer]
     D --> U[Uptime Kuma]
-    D --> RD[RustDesk hbbs / hbbr]
-    RD -. Windows client registration validated .-> W[Windows workstation]
-    D -. DNS workstream .-> G[AdGuard Home]
-    P --> R[Restic backup repository]
-    P --> S[systemd backup / retention / check units]
+    D --> H[Homepage]
+    D --> N[NGINX Proxy Manager]
+    D --> G[AdGuard Home]
+    P -. Historical backup workstream .-> R[Restic backup repository]
+    P -. Historical backup workstream .-> S[systemd backup / retention / check units]
     R --> T[Isolated disposable-file restore]
 ```
 
@@ -66,18 +68,19 @@ If a unit has a different name or is not installed, record that rather than crea
 | Evidence ID | Check | Expected evidence | Status |
 | --- | --- | --- | --- |
 | PI-01 | Host and OS baseline | Sanitised hardware/OS summary | Pending current verification |
-| PI-02 | Docker and application inventory | Reviewed service list and image versions | Pending current verification |
+| PI-02 | Docker and application inventory | Reviewed service list and image inventory | **Passed — 30 December 2026 for the five-container baseline** |
 | PI-03 | Private management access | Tailscale subnet route, Split DNS and controlled service-access test | **Passed — 26 September 2026 for the tested iPhone → Pi/service path** |
 | PI-04 | Monitoring | Defined checks and a controlled alert test | Pending current verification |
 | PI-05 | Backup scheduling | Reviewed unit definitions and actual execution history | **Passed — 9 September 2026** |
 | PI-06 | Retention | Dry-run and approved retention outcome | **Passed — 9 September 2026; no deletions** |
 | PI-07 | Repository integrity | Actual repository-check result | Pending first verified run |
 | PI-08 | Recovery | Isolated restore and checksum comparison | **Passed — 9 September 2026; disposable file** |
-| PI-09 | Remote endpoint control | Self-hosted RustDesk server plus endpoint registration | **Partial pass — 27 September 2026; Windows client Ready, cross-device remote-control test pending** |
+| PI-09 | Remote endpoint control | Self-hosted RustDesk server plus endpoint registration | **Historical partial pass — 27 September 2026; server decommissioned 30 December 2026; cross-device control not completed** |
 | PI-10 | PKI and device trust | Two-tier CA chain, client certificate validation and mTLS positive/negative test | **Passed — 3 October 2026 for the tested Windows endpoint and private proxy path** |
 | PI-11 | Multi-device client trust | Second administrator platform receives a unique client certificate and passes positive/negative mTLS validation | **Passed — 4 October 2026 for the tested macOS endpoint** |
 | PI-12 | Selective admin-service mTLS | Portainer protected by mTLS through the reverse proxy while a direct recovery path remains available | **Passed — 4 October 2026** |
 | PI-13 | Portainer upgrade | Backup, application/database migration, reverse-proxy recovery, mTLS retest and direct recovery-path validation | **Passed — 4 October 2026; upgraded 2.45.0 → 2.45.1** |
+| PI-14 | Controlled decommissioning and capacity optimisation | Before/after resource metrics, dependency migration, backups and integrity comparison | **Closed — 30 December 2026; five retained containers, housekeeping complete and verified backup transfer; full recovery test outstanding** |
 
 The backup, retention and restore results are documented in [Backup and Recovery Validation](../evidence/2026-09-09-raspberry-pi-backup-recovery.md). Historical setup and test notes remain useful context, but they do not replace current validation. Record the date, software version, check performed, expected outcome, actual result and any corrective action for each exercise.
 
@@ -141,7 +144,7 @@ This incident reinforced that container-name resolution is a Docker-network depe
 
 **PI-13 status: Passed — Portainer 2.45.1 running, mTLS retained, proxy path restored and recovery access retained.**
 
-## RustDesk checkpoint — 27 September 2026
+## RustDesk checkpoint — 27 September 2026 (historical; retired 30 December 2026)
 
 RustDesk OSS has been deployed on the Pi with separate rendezvous/signalling and relay services. The first Windows endpoint has been configured against the Astra server, the Windows RustDesk service is running, and the client reached the Ready state through Tailscale. A packet capture on the Pi confirmed rendezvous traffic on the private tailnet.
 
@@ -149,7 +152,7 @@ No live Tailscale addresses, RustDesk keys, endpoint IDs or unattended-access cr
 
 ## Next practical exercise
 
-For PKI and device trust, issue unique client certificates to additional trusted administrator devices, validate each against the existing mTLS test path, then selectively protect administration endpoints such as container/reverse-proxy management while preserving a direct recovery route. Separately, complete the current host and container baseline, verify the repository integrity check after its scheduled execution, and plan an isolated application-level recovery exercise. For remote endpoint control, resume with the MacBook Neo RustDesk client and an external-network Windows control test. Do not mark broader recoverability or RustDesk end-to-end control as passed until the actual results have been recorded.
+For PKI and device trust, issue unique client certificates to additional trusted administrator devices, validate each against the existing mTLS test path, then selectively protect administration endpoints such as container/reverse-proxy management while preserving a direct recovery route. Separately, complete the current host and container baseline, verify the repository integrity check after its scheduled execution, and plan an isolated application-level recovery exercise. Complete the remaining CHG-001 assurance follow-up: fresh-session Portainer login, DHCP lease renewal, private administration paths including negative-control mTLS, restart validation and notification testing. The RustDesk server has been retired; its former cross-device control test is no longer an active task. Do not mark broader recoverability or post-change checks as passed without actual results.
 
 ## References
 
